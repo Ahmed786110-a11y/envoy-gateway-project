@@ -1,19 +1,24 @@
 # Both apps just stopped, health checks have not noticed yet: each sidecar fails to connect (UF), the gateway retries and gives up (URX)
 # command:  curl http://127.0.0.1:10000/api/tables
-# run at:   2026-12-05T12:42:50Z
-# client:   HTTP 503 after 0.029440s
+# run at:   2026-12-05T13:00:39Z
+# client:   HTTP 503 after 0.117233s
 
 ## Response headers
 HTTP/1.1 503 Service Unavailable
-content-length: 19
+content-length: 167
 content-type: text/plain
-date: Sat, 05 Dec 2026 12:42:50 GMT
+date: Sat, 05 Dec 2026 13:00:38 GMT
 server: envoy
-x-request-id: 37733e39-7832-40e5-912d-0a15e663de2a
+x-envoy-upstream-service-time: 92
+x-request-id: bc6f5d1d-f784-4bcb-94a7-ddcd6de5a2c7
 
 ## Response body (first 600 bytes)
-no healthy upstream
+upstream connect error or disconnect/reset before headers. reset reason: remote connection failure, transport failure reason: delayed connect error: Connection refused
 
-## Access-log lines carrying x-request-id: 37733e39-7832-40e5-912d-0a15e663de2a
+## Access-log lines carrying x-request-id: bc6f5d1d-f784-4bcb-94a7-ddcd6de5a2c7
 ## ("proxy":"gateway" = the edge gateway; "proxy":"sidecar" = a sidecar, named by "sidecar")
-{"response_code":503,"upstream_host":null,"method":"GET","duration_ms":4,"upstream_service_time_ms":null,"attempts":0,"path":"/api/tables","response_flags":"UH","upstream_cluster":"backend_cluster","protocol":"HTTP/1.1","start_time":"2026-12-05T12:42:50.652Z","backend_instance":null,"proxy":"gateway","request_id":"37733e39-7832-40e5-912d-0a15e663de2a"}
+{"start_time":"2026-12-05T13:00:39.070Z","method":"GET","response_flags":"UF","proxy":"sidecar","path":"/api/tables","upstream_host":"127.0.0.1:8001","sidecar":"instance-2","response_code":503,"upstream_service_time_ms":null,"request_id":"bc6f5d1d-f784-4bcb-94a7-ddcd6de5a2c7","duration_ms":2}
+{"proxy":"sidecar","start_time":"2026-12-05T13:00:39.107Z","duration_ms":1,"sidecar":"instance-2","response_code":503,"path":"/api/tables","upstream_host":"127.0.0.1:8001","response_flags":"UF","method":"GET","upstream_service_time_ms":null,"request_id":"bc6f5d1d-f784-4bcb-94a7-ddcd6de5a2c7"}
+{"request_id":"bc6f5d1d-f784-4bcb-94a7-ddcd6de5a2c7","method":"GET","upstream_service_time_ms":null,"proxy":"sidecar","path":"/api/tables","response_code":503,"duration_ms":2,"response_flags":"UF","start_time":"2026-12-05T13:00:39.144Z","upstream_host":"127.0.0.1:8001","sidecar":"instance-2"}
+{"path":"/api/tables","request_id":"bc6f5d1d-f784-4bcb-94a7-ddcd6de5a2c7","method":"GET","response_flags":"UF","duration_ms":2,"start_time":"2026-12-05T13:00:39.057Z","upstream_host":"127.0.0.1:8000","proxy":"sidecar","sidecar":"instance-1","upstream_service_time_ms":null,"response_code":503}
+{"duration_ms":95,"protocol":"HTTP/1.1","response_flags":"URX","method":"GET","backend_instance":null,"upstream_service_time_ms":"92","upstream_cluster":"backend_cluster","upstream_host":"172.18.0.7:15002","path":"/api/tables","response_code":503,"start_time":"2026-12-05T13:00:39.052Z","request_id":"bc6f5d1d-f784-4bcb-94a7-ddcd6de5a2c7","attempts":4,"proxy":"gateway"}

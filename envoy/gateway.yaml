@@ -164,7 +164,11 @@ static_resources:
           no_traffic_interval: 5s
           unhealthy_threshold: 3        # ~15 s of failures before an endpoint is ejected
           healthy_threshold: 2          # ~10 s of successes before it returns
-          http_health_check: { path: "/health" }
+          http_health_check:
+            path: "/health"
+            # A 5xx from /health counts toward unhealthy_threshold instead of
+            # ejecting the endpoint at once (Envoy's default for any non-200 answer).
+            retriable_statuses: [{ start: 500, end: 600 }]
       load_assignment:
         cluster_name: backend_cluster
         endpoints:

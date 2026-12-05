@@ -1,19 +1,19 @@
 # Both sidecars stopped: TCP connect to 15001/15002 fails (UF); retries on connect-failure run out (URX)
 # command:  curl http://127.0.0.1:10000/api/tables
-# run at:   2026-12-05T12:43:13Z
-# client:   HTTP 503 after 0.163401s
+# run at:   2026-12-05T13:01:15Z
+# client:   HTTP 503 after 0.196748s
 
 ## Response headers
 HTTP/1.1 503 Service Unavailable
 content-length: 190
 content-type: text/plain
-date: Sat, 05 Dec 2026 12:43:13 GMT
+date: Sat, 05 Dec 2026 13:01:14 GMT
 server: envoy
-x-request-id: 8c1f8a8d-e140-4738-a081-928605448806
+x-request-id: d97240bb-e3e9-411a-9c2b-411628ced06d
 
 ## Response body (first 600 bytes)
 upstream connect error or disconnect/reset before headers. retried and the latest reset reason: remote connection failure, transport failure reason: delayed connect error: Connection refused
 
-## Access-log lines carrying x-request-id: 8c1f8a8d-e140-4738-a081-928605448806
+## Access-log lines carrying x-request-id: d97240bb-e3e9-411a-9c2b-411628ced06d
 ## ("proxy":"gateway" = the edge gateway; "proxy":"sidecar" = a sidecar, named by "sidecar")
-{"attempts":4,"proxy":"gateway","path":"/api/tables","start_time":"2026-12-05T12:43:13.590Z","upstream_host":"172.18.0.7:15002","request_id":"8c1f8a8d-e140-4738-a081-928605448806","upstream_cluster":"backend_cluster","protocol":"HTTP/1.1","upstream_service_time_ms":null,"response_code":503,"response_flags":"URX,UF","backend_instance":null,"duration_ms":122,"method":"GET"}
+{"attempts":4,"upstream_cluster":"backend_cluster","method":"GET","proxy":"gateway","upstream_host":"172.18.0.3:15001","request_id":"d97240bb-e3e9-411a-9c2b-411628ced06d","path":"/api/tables","duration_ms":169,"response_code":503,"upstream_service_time_ms":null,"response_flags":"URX,UF","backend_instance":null,"start_time":"2026-12-05T13:01:15.111Z","protocol":"HTTP/1.1"}

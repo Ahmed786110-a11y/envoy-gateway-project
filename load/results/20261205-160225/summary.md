@@ -1,6 +1,6 @@
-# Load test results - run 20261205-154351
+# Load test results - run 20261205-160225
 
-Run at 2026-12-05T12:46:52Z on the Docker Compose stack (one laptop).
+Run at 2026-12-05T13:05:29Z on the Docker Compose stack (one laptop).
 Load generator: hey, in a container on the same Docker network.
 
 Configuration used:
@@ -13,12 +13,12 @@ Configuration used:
 
 | Scenario | Requests/sec | Median (s) | p95 (s) | Status codes |
 |---|---|---|---|---|
-| A-direct-app | 79.2347 | 0.0137 | 0.0266 | [200] 1200  |
-| B-sidecar-only | 78.5933 | 0.0147 | 0.0297 | [200] 1200  |
-| C-gateway-2 | 77.9873 | 0.0136 | 0.0263 | [200] 1200  |
-| D-gateway-1 | 78.6002 | 0.0147 | 0.0252 | [200] 1200  |
-| E-slow-1 | 79.8923 | 0.5035 | 0.5336 | [200] 698 ,[503] 502  |
-| F-slow-2 | 72.6965 | 0.5048 | 0.5765 | [200] 1124  |
+| A-direct-app | 76.6428 | 0.0136 | 0.0298 | [200] 1200  |
+| B-sidecar-only | 78.6091 | 0.0142 | 0.0262 | [200] 1200  |
+| C-gateway-2 | 76.1312 | 0.0121 | 0.0225 | [200] 1200  |
+| D-gateway-1 | 77.9953 | 0.0152 | 0.0390 | [200] 1200  |
+| E-slow-1 | 75.0554 | 0.5044 | 0.5127 | [200] 1160  |
+| F-slow-2 | 74.5370 | 0.5048 | 0.5460 | [200] 1157  |
 
 Median and p95 are reported because latency varies between runs; Spark and
 PostgreSQL share the same laptop as the proxies.

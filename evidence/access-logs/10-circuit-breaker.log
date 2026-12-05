@@ -3,30 +3,28 @@
 # each sidecar max_connections 50 + max_pending_requests 25. Requests beyond
 # the limits are refused at once with HTTP 503 and response flag UO.
 Status code distribution:
-  [200]	224 responses
-  [429]	382 responses
-  [503]	563 responses
-  [504]	12 responses
+  [200]	234 responses
+  [429]	388 responses
+  [503]	562 responses
+  [504]	5 responses
 
 ## Access-log lines during the test, by proxy / status / response flags
-    563 gateway              HTTP 503  flags UO
-    382 gateway              HTTP 429  flags RL
-    224 gateway              HTTP 200  flags -
-    119 sidecar instance-2   HTTP 200  flags -
-    105 sidecar instance-1   HTTP 200  flags -
-     22 sidecar instance-1   HTTP 0    flags DC
-      9 gateway              HTTP 504  flags UO,UT
-      3 gateway              HTTP 504  flags UT
-      1 sidecar instance-2   HTTP 0    flags DC
+    562 gateway              HTTP 503  flags UO
+    388 gateway              HTTP 429  flags RL
+    234 gateway              HTTP 200  flags -
+    121 sidecar instance-1   HTTP 200  flags -
+    113 sidecar instance-2   HTTP 200  flags -
+      9 sidecar instance-2   HTTP 0    flags DC
+      5 gateway              HTTP 504  flags UT
 ## One overflowed request (flag UO), from whichever proxy refused it
-{"start_time":"2026-12-05T12:41:57.140Z","upstream_cluster":"backend_cluster","request_id":"1985014a-457f-40c0-9558-ce6b725a12ba","response_code":503,"protocol":"HTTP/1.1","attempts":2,"response_flags":"UO","duration_ms":5015,"upstream_host":null,"method":"GET","backend_instance":null,"proxy":"gateway","upstream_service_time_ms":null,"path":"/api/slow?seconds=4"}
+{"upstream_service_time_ms":null,"protocol":"HTTP/1.1","backend_instance":null,"upstream_host":null,"response_flags":"UO","response_code":503,"proxy":"gateway","path":"/api/slow?seconds=4","upstream_cluster":"backend_cluster","request_id":"c4699b93-e156-4646-a17f-43f02e056dc3","attempts":1,"start_time":"2026-12-05T12:59:42.906Z","duration_ms":0,"method":"GET"}
 ## Circuit-breaker counters
 # gateway:
-cluster.backend_cluster.upstream_cx_overflow: 289
-cluster.backend_cluster.upstream_rq_pending_overflow: 563
+cluster.backend_cluster.upstream_cx_overflow: 158
+cluster.backend_cluster.upstream_rq_pending_overflow: 562
 # sidecar admin :9902
-cluster.local_app.upstream_cx_overflow: 46
+cluster.local_app.upstream_cx_overflow: 3
 cluster.local_app.upstream_rq_pending_overflow: 0
 # sidecar admin :9903
-cluster.local_app.upstream_cx_overflow: 0
+cluster.local_app.upstream_cx_overflow: 10
 cluster.local_app.upstream_rq_pending_overflow: 0

@@ -1,22 +1,22 @@
 # Successful request through gateway and sidecar
 # command:  curl http://127.0.0.1:10000/api/tables
-# run at:   2026-12-05T12:40:56Z
-# client:   HTTP 200 after 0.242514s
+# run at:   2026-12-05T12:58:29Z
+# client:   HTTP 200 after 0.497425s
 
 ## Response headers
 HTTP/1.1 200 OK
-date: Sat, 05 Dec 2026 12:40:55 GMT
+date: Sat, 05 Dec 2026 12:58:28 GMT
 server: envoy
 content-length: 1146
 content-type: application/json
 x-backend-instance: instance-2
-x-envoy-upstream-service-time: 121
-x-request-id: c30f054c-b0e9-49e9-b6cc-ecccf3daad2c
+x-envoy-upstream-service-time: 407
+x-request-id: 20ad9926-2124-4963-b05b-884eeacecd00
 
 ## Response body (first 600 bytes)
 {"schema":"public","count":20,"tables":[{"name":"analytics_category_performance","type":"BASE TABLE"},{"name":"analytics_city_revenue","type":"BASE TABLE"},{"name":"analytics_customer_metrics","type":"BASE TABLE"},{"name":"analytics_customer_type_distribution","type":"BASE TABLE"},{"name":"analytics_inventory_status","type":"BASE TABLE"},{"name":"analytics_order_kpis","type":"BASE TABLE"},{"name":"analytics_order_status_breakdown","type":"BASE TABLE"},{"name":"analytics_payment_method_distribution","type":"BASE TABLE"},{"name":"analytics_product_metrics","type":"BASE TABLE"},{"name":"analytics
 
-## Access-log lines carrying x-request-id: c30f054c-b0e9-49e9-b6cc-ecccf3daad2c
+## Access-log lines carrying x-request-id: 20ad9926-2124-4963-b05b-884eeacecd00
 ## ("proxy":"gateway" = the edge gateway; "proxy":"sidecar" = a sidecar, named by "sidecar")
-{"start_time":"2026-12-05T12:40:56.410Z","upstream_service_time_ms":"116","duration_ms":117,"proxy":"sidecar","request_id":"c30f054c-b0e9-49e9-b6cc-ecccf3daad2c","sidecar":"instance-2","method":"GET","path":"/api/tables","response_code":200,"response_flags":"-","upstream_host":"127.0.0.1:8001"}
-{"upstream_service_time_ms":"121","upstream_host":"172.18.0.7:15002","attempts":1,"request_id":"c30f054c-b0e9-49e9-b6cc-ecccf3daad2c","method":"GET","upstream_cluster":"backend_cluster","path":"/api/tables","protocol":"HTTP/1.1","response_code":200,"response_flags":"-","start_time":"2026-12-05T12:40:56.390Z","proxy":"gateway","backend_instance":"instance-2","duration_ms":140}
+{"upstream_service_time_ms":"402","start_time":"2026-12-05T12:58:28.785Z","proxy":"sidecar","upstream_host":"127.0.0.1:8001","response_code":200,"method":"GET","duration_ms":404,"response_flags":"-","sidecar":"instance-2","path":"/api/tables","request_id":"20ad9926-2124-4963-b05b-884eeacecd00"}
+{"protocol":"HTTP/1.1","response_code":200,"response_flags":"-","attempts":1,"proxy":"gateway","backend_instance":"instance-2","upstream_cluster":"backend_cluster","start_time":"2026-12-05T12:58:28.770Z","method":"GET","upstream_service_time_ms":"407","path":"/api/tables","request_id":"20ad9926-2124-4963-b05b-884eeacecd00","duration_ms":422,"upstream_host":"172.18.0.7:15002"}

@@ -1,18 +1,18 @@
-# Gateway counters at 2026-12-05T12:43:10Z (since the gateway last started; taken before the sidecar-restart scenario)
-cluster.backend_cluster.health_check.failure: 69
-cluster.backend_cluster.upstream_rq_pending_overflow: 563
-cluster.backend_cluster.upstream_rq_retry: 58
-cluster.backend_cluster.upstream_rq_timeout: 5
-cluster.backend_cluster.upstream_rq_total: 5393
-edge_rate_limiter.http_local_rate_limit.rate_limited: 1927
-http.edge_http.downstream_rq_total: 8676
+# Gateway counters at 2026-12-05T13:01:12Z (since the gateway last started; taken before the sidecar-restart scenario)
+cluster.backend_cluster.health_check.failure: 22
+cluster.backend_cluster.upstream_rq_pending_overflow: 562
+cluster.backend_cluster.upstream_rq_retry: 13
+cluster.backend_cluster.upstream_rq_timeout: 6
+cluster.backend_cluster.upstream_rq_total: 505
+edge_rate_limiter.http_local_rate_limit.rate_limited: 660
+http.edge_http.downstream_rq_total: 1718
 
 # Sidecar counters (requests each sidecar received and sent to its app)
 ## sidecar admin :9902
-cluster.local_app.health_check.failure: 23
-cluster.local_app.upstream_rq_total: 4728
-http.inbound_http.downstream_rq_total: 4732
+cluster.local_app.health_check.failure: 10
+cluster.local_app.upstream_rq_total: 303
+http.inbound_http.downstream_rq_total: 309
 ## sidecar admin :9903
-cluster.local_app.health_check.failure: 33
-cluster.local_app.upstream_rq_total: 1653
-http.inbound_http.downstream_rq_total: 1668
+cluster.local_app.health_check.failure: 13
+cluster.local_app.upstream_rq_total: 294
+http.inbound_http.downstream_rq_total: 306

@@ -1,0 +1,58 @@
+# C-gateway-2  Gateway + sidecars, 2 instances
+# run at: 2026-12-05T13:03:15Z
+# command: hey -n 1200 -c 10 -q 8 http://gateway:10000/api/tables
+
+ Container envoy-gateway-project-loadgen-run-3cafcf0e5d52 Creating 
+ Container envoy-gateway-project-loadgen-run-3cafcf0e5d52 Created 
+
+Summary:
+  Total:	15.7623 secs
+  Slowest:	0.5647 secs
+  Fastest:	0.0046 secs
+  Average:	0.0204 secs
+  Requests/sec:	76.1312
+  
+  Total data:	1375200 bytes
+  Size/request:	1146 bytes
+
+Response time histogram:
+  0.005 [1]	|
+  0.061 [1168]	|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  0.117 [7]	|
+  0.173 [2]	|
+  0.229 [2]	|
+  0.285 [3]	|
+  0.341 [0]	|
+  0.397 [7]	|
+  0.453 [2]	|
+  0.509 [0]	|
+  0.565 [8]	|
+
+
+Latency distribution:
+  10% in 0.0066 secs
+  25% in 0.0096 secs
+  50% in 0.0121 secs
+  75% in 0.0143 secs
+  90% in 0.0177 secs
+  95% in 0.0225 secs
+  99% in 0.3797 secs
+
+Details (average, fastest, slowest):
+  DNS+dialup:	0.0001 secs, 0.0046 secs, 0.5647 secs
+  DNS-lookup:	0.0001 secs, 0.0000 secs, 0.0119 secs
+  req write:	0.0001 secs, 0.0000 secs, 0.0165 secs
+  resp wait:	0.0193 secs, 0.0039 secs, 0.5636 secs
+  resp read:	0.0008 secs, 0.0000 secs, 0.0176 secs
+
+Status code distribution:
+  [200]	1200 responses
+
+
+
+
+## Access-log lines during this scenario, by proxy / status / Envoy response flags
+## (shows WHICH proxy answered any non-200, and why)
+   1200 gateway              HTTP 200  flags -
+    600 sidecar instance-2   HTTP 200  flags -
+    600 sidecar instance-1   HTTP 200  flags -

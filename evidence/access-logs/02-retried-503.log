@@ -1,25 +1,25 @@
 # Retried request: backend answers 503, gateway retries 3 times (flag URX)
 # command:  curl http://127.0.0.1:10000/api/fail?code=503
-# run at:   2026-12-05T12:41:02Z
-# client:   HTTP 503 after 0.535085s
+# run at:   2026-12-05T12:58:34Z
+# client:   HTTP 503 after 0.214506s
 
 ## Response headers
 HTTP/1.1 503 Service Unavailable
-date: Sat, 05 Dec 2026 12:41:01 GMT
+date: Sat, 05 Dec 2026 12:58:34 GMT
 server: envoy
 content-length: 70
 content-type: application/json
-x-backend-instance: instance-1
-x-envoy-upstream-service-time: 496
-x-request-id: 2a935d7c-410a-494e-b2bc-a67260662293
+x-backend-instance: instance-2
+x-envoy-upstream-service-time: 196
+x-request-id: c3f40a64-6f7d-480d-b2e8-e121b43daf2c
 
 ## Response body (first 600 bytes)
-{"error":"deliberate failure with status 503","instance":"instance-1"}
+{"error":"deliberate failure with status 503","instance":"instance-2"}
 
-## Access-log lines carrying x-request-id: 2a935d7c-410a-494e-b2bc-a67260662293
+## Access-log lines carrying x-request-id: c3f40a64-6f7d-480d-b2e8-e121b43daf2c
 ## ("proxy":"gateway" = the edge gateway; "proxy":"sidecar" = a sidecar, named by "sidecar")
-{"upstream_host":"127.0.0.1:8001","proxy":"sidecar","response_flags":"-","response_code":503,"method":"GET","path":"/api/fail?code=503","duration_ms":225,"sidecar":"instance-2","start_time":"2026-12-05T12:41:01.407Z","request_id":"2a935d7c-410a-494e-b2bc-a67260662293","upstream_service_time_ms":"221"}
-{"duration_ms":67,"upstream_service_time_ms":"58","upstream_host":"127.0.0.1:8000","path":"/api/fail?code=503","request_id":"2a935d7c-410a-494e-b2bc-a67260662293","sidecar":"instance-1","start_time":"2026-12-05T12:41:01.648Z","response_flags":"-","method":"GET","response_code":503,"proxy":"sidecar"}
-{"request_id":"2a935d7c-410a-494e-b2bc-a67260662293","upstream_service_time_ms":"2","sidecar":"instance-1","start_time":"2026-12-05T12:41:01.754Z","proxy":"sidecar","response_code":503,"duration_ms":7,"upstream_host":"127.0.0.1:8000","path":"/api/fail?code=503","response_flags":"-","method":"GET"}
-{"request_id":"2a935d7c-410a-494e-b2bc-a67260662293","duration_ms":9,"proxy":"sidecar","response_flags":"-","response_code":503,"path":"/api/fail?code=503","method":"GET","upstream_service_time_ms":"3","sidecar":"instance-1","start_time":"2026-12-05T12:41:01.891Z","upstream_host":"127.0.0.1:8000"}
-{"upstream_service_time_ms":"496","duration_ms":508,"upstream_cluster":"backend_cluster","backend_instance":"instance-1","response_flags":"URX","request_id":"2a935d7c-410a-494e-b2bc-a67260662293","response_code":503,"protocol":"HTTP/1.1","start_time":"2026-12-05T12:41:01.393Z","proxy":"gateway","attempts":4,"path":"/api/fail?code=503","method":"GET","upstream_host":"172.18.0.3:15001"}
+{"proxy":"sidecar","method":"GET","upstream_host":"127.0.0.1:8001","response_flags":"-","request_id":"c3f40a64-6f7d-480d-b2e8-e121b43daf2c","path":"/api/fail?code=503","response_code":503,"duration_ms":71,"upstream_service_time_ms":"70","sidecar":"instance-2","start_time":"2026-12-05T12:58:34.632Z"}
+{"request_id":"c3f40a64-6f7d-480d-b2e8-e121b43daf2c","upstream_service_time_ms":"2","start_time":"2026-12-05T12:58:34.713Z","proxy":"sidecar","method":"GET","upstream_host":"127.0.0.1:8001","sidecar":"instance-2","duration_ms":2,"response_flags":"-","response_code":503,"path":"/api/fail?code=503"}
+{"path":"/api/fail?code=503","start_time":"2026-12-05T12:58:34.734Z","proxy":"sidecar","request_id":"c3f40a64-6f7d-480d-b2e8-e121b43daf2c","upstream_host":"127.0.0.1:8001","upstream_service_time_ms":"1","sidecar":"instance-2","method":"GET","response_flags":"-","duration_ms":2,"response_code":503}
+{"response_flags":"-","duration_ms":61,"request_id":"c3f40a64-6f7d-480d-b2e8-e121b43daf2c","path":"/api/fail?code=503","upstream_host":"127.0.0.1:8000","proxy":"sidecar","response_code":503,"method":"GET","start_time":"2026-12-05T12:58:34.543Z","sidecar":"instance-1","upstream_service_time_ms":"60"}
+{"method":"GET","upstream_cluster":"backend_cluster","backend_instance":"instance-2","path":"/api/fail?code=503","response_flags":"URX","start_time":"2026-12-05T12:58:34.540Z","upstream_service_time_ms":"196","proxy":"gateway","attempts":4,"response_code":503,"duration_ms":198,"request_id":"c3f40a64-6f7d-480d-b2e8-e121b43daf2c","protocol":"HTTP/1.1","upstream_host":"172.18.0.7:15002"}
