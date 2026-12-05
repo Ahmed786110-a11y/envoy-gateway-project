@@ -1,0 +1,12 @@
+# Web service
+fastapi>=0.110
+uvicorn[standard]>=0.29
+# PostgreSQL client (async, with a connection pool)
+asyncpg>=0.29
+# Spark client: must match the cluster (Spark 3.5.9, Python 3.11)
+pyspark==3.5.9
+# HTTP client: Spark master health check and the integration tests
+httpx>=0.27
+# Tests
+pytest>=8.0
+pytest-asyncio>=0.23

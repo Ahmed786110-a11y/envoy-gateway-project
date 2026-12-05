@@ -1,0 +1,32 @@
+# Envoy API gateway and sidecar project
+# Joins the network of the Project 2 stack (spark-etl-project) so the backend
+# can reach the existing Spark cluster (spark-master) and PostgreSQL (etl-postgres).
+name: envoy-gateway-project
+
+services:
+  # ---------------------------------------------------------------------------
+  # Pod 1: a tiny container that only owns a network namespace (like a
+  # Kubernetes pod). The backend shares it, so 127.0.0.1 inside the backend
+  # is private to the pod.
+  # ---------------------------------------------------------------------------
+  pod-1:
+    image: busybox:1.36
+    hostname: pod-1
+    command: ["sh", "-c", "trap 'exit 0' TERM INT; sleep 2147483647 & wait"]
+    networks: [data-net]
+
+  backend-1:
+    build: ./service
+    image: data-api:1.0
+    network_mode: "service:pod-1"      # share pod-1's network namespace
+    env_file: .env
+    environment:
+      BACKEND_INSTANCE: instance-1
+      PORT: "8000"
+    depends_on: [pod-1]
+    restart: unless-stopped
+
+networks:
+  data-net:
+    external: true
+    name: spark-etl-project_default
