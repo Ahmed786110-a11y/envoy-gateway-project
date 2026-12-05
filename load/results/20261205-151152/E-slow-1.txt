@@ -1,0 +1,53 @@
+# E-slow-1  Gateway, 1 instance, 0.5 s endpoint
+# run at: 2026-12-05T12:13:50Z
+# command: hey -z 15s -c 40 -q 2 -t 20 http://gateway:10000/api/slow?seconds=0.5
+
+ Container envoy-gateway-project-loadgen-run-e2f500055afb Creating 
+ Container envoy-gateway-project-loadgen-run-e2f500055afb Created 
+
+Summary:
+  Total:	15.0236 secs
+  Slowest:	0.5828 secs
+  Fastest:	0.0003 secs
+  Average:	0.2051 secs
+  Requests/sec:	79.8741
+  
+  Total data:	35280 bytes
+  Size/request:	29 bytes
+
+Response time histogram:
+  0.000 [1]	|
+  0.059 [719]	|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  0.117 [0]	|
+  0.175 [0]	|
+  0.233 [0]	|
+  0.292 [0]	|
+  0.350 [0]	|
+  0.408 [0]	|
+  0.466 [0]	|
+  0.525 [440]	|■■■■■■■■■■■■■■■■■■■■■■■■
+  0.583 [40]	|■■
+
+
+Latency distribution:
+  10% in 0.0010 secs
+  25% in 0.0016 secs
+  50% in 0.0024 secs
+  75% in 0.5046 secs
+  90% in 0.5073 secs
+  95% in 0.5118 secs
+  99% in 0.5749 secs
+
+Details (average, fastest, slowest):
+  DNS+dialup:	0.0005 secs, 0.0003 secs, 0.5828 secs
+  DNS-lookup:	0.0002 secs, 0.0000 secs, 0.0081 secs
+  req write:	0.0001 secs, 0.0000 secs, 0.0050 secs
+  resp wait:	0.2041 secs, 0.0003 secs, 0.5687 secs
+  resp read:	0.0004 secs, 0.0000 secs, 0.0044 secs
+
+Status code distribution:
+  [200]	480 responses
+  [503]	720 responses
+
+
+

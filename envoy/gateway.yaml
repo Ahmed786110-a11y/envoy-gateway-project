@@ -27,6 +27,9 @@ static_resources:
                 stat_prefix: edge_http            # stats appear as http.edge_http.*
                 codec_type: AUTO                  # HTTP/1.1 and HTTP/2
                 use_remote_address: true          # this is the edge: trust the TCP peer, set X-Forwarded-For
+                # Return the x-request-id to the client too, so one request can be
+                # looked up in the gateway AND sidecar access logs.
+                always_set_request_id_in_response: true
                 access_log:
                   - name: envoy.access_loggers.stdout
                     typed_config:

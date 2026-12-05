@@ -1,0 +1,11 @@
+# Path with no route: 404 from the gateway itself (flag NR)
+# command:  curl http://localhost:10000/not-an-api-path
+# run at:   2026-12-05T12:01:27Z
+# client:   HTTP 000 after 0.000000s
+
+## Response headers
+## Response body (first 600 bytes)
+
+
+## Access-log lines carrying x-request-id: none
+## ("proxy":"gateway" = the edge gateway; "proxy":"sidecar" = a sidecar, named by "sidecar")

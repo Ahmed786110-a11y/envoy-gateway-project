@@ -1,0 +1,53 @@
+# D-gateway-1  Gateway + sidecar, 1 instance
+# run at: 2026-12-05T12:13:29Z
+# command: hey -n 1200 -c 10 -q 8 http://gateway:10000/api/tables
+
+ Container envoy-gateway-project-loadgen-run-3fd619e9f88a Creating 
+ Container envoy-gateway-project-loadgen-run-3fd619e9f88a Created 
+
+Summary:
+  Total:	15.4280 secs
+  Slowest:	0.4273 secs
+  Fastest:	0.0005 secs
+  Average:	0.0094 secs
+  Requests/sec:	77.7808
+  
+  Total data:	462330 bytes
+  Size/request:	385 bytes
+
+Response time histogram:
+  0.001 [1]	|
+  0.043 [1184]	|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  0.086 [5]	|
+  0.129 [0]	|
+  0.171 [0]	|
+  0.214 [0]	|
+  0.257 [0]	|
+  0.299 [0]	|
+  0.342 [0]	|
+  0.385 [0]	|
+  0.427 [10]	|
+
+
+Latency distribution:
+  10% in 0.0008 secs
+  25% in 0.0010 secs
+  50% in 0.0013 secs
+  75% in 0.0123 secs
+  90% in 0.0168 secs
+  95% in 0.0189 secs
+  99% in 0.0474 secs
+
+Details (average, fastest, slowest):
+  DNS+dialup:	0.0001 secs, 0.0005 secs, 0.4273 secs
+  DNS-lookup:	0.0000 secs, 0.0000 secs, 0.0048 secs
+  req write:	0.0000 secs, 0.0000 secs, 0.0018 secs
+  resp wait:	0.0089 secs, 0.0004 secs, 0.4269 secs
+  resp read:	0.0003 secs, 0.0000 secs, 0.0025 secs
+
+Status code distribution:
+  [200]	390 responses
+  [503]	810 responses
+
+
+

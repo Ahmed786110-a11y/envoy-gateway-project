@@ -1,0 +1,12 @@
+# hey -z 8s -c 250 -q 1 http://localhost:10000/api/slow?seconds=4
+# max_connections 100 + max_pending_requests 50 -> further requests overflow (flag UO, HTTP 503)
+Status code distribution:
+  [200]	250 responses
+  [429]	348 responses
+  [503]	547 responses
+
+## One overflowed request in the gateway access log (flag UO)
+{"response_code":503,"attempts":1,"response_flags":"UO","upstream_service_time_ms":null,"protocol":"HTTP/1.1","proxy":"gateway","start_time":"2026-12-05T12:01:49.152Z","method":"GET","request_id":"8a096223-e39f-4bd6-a110-e2b316ff0414","upstream_host":null,"path":"/api/slow?seconds=4","upstream_cluster":"backend_cluster","backend_instance":null,"duration_ms":1}
+## Circuit-breaker counters
+cluster.backend_cluster.upstream_cx_overflow: 174
+cluster.backend_cluster.upstream_rq_pending_overflow: 547

@@ -1,0 +1,11 @@
+# Gateway timeout: 5 s per try, 15 s total (flag UT, HTTP 504)
+# command:  curl http://localhost:10000/api/slow?seconds=20
+# run at:   2026-12-05T12:01:25Z
+# client:   HTTP 000 after 0.000000s
+
+## Response headers
+## Response body (first 600 bytes)
+
+
+## Access-log lines carrying x-request-id: none
+## ("proxy":"gateway" = the edge gateway; "proxy":"sidecar" = a sidecar, named by "sidecar")

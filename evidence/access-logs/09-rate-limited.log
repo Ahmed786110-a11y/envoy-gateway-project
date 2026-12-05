@@ -1,0 +1,13 @@
+# hey -n 500 -c 50 http://localhost:10000/api/tables   (token bucket: 100 requests per second)
+Summary:
+  Total:	0.3912 secs
+  Slowest:	0.2833 secs
+  Fastest:	0.0003 secs
+  Average:	0.0363 secs
+  Requests/sec:	1278.2341
+Status code distribution:
+  [200]	136 responses
+  [429]	364 responses
+
+## One rate-limited request in the gateway access log (flag RL)
+{"request_id":"7f40fb11-c840-41ab-9f5a-88eaafaf039a","method":"GET","proxy":"gateway","upstream_service_time_ms":null,"upstream_cluster":"backend_cluster","start_time":"2026-12-05T12:01:33.722Z","backend_instance":null,"duration_ms":0,"protocol":"HTTP/1.1","response_code":429,"path":"/api/tables","attempts":0,"upstream_host":null,"response_flags":"RL"}

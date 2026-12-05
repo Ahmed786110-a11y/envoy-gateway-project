@@ -1,0 +1,7 @@
+# Keep shell scripts and configs with Unix line endings, so bash and Envoy
+# read them correctly even when the repository is checked out on Windows.
+*.sh   text eol=lf
+*.yaml text eol=lf
+*.yml  text eol=lf
+*.py   text eol=lf
+Dockerfile text eol=lf

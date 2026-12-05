@@ -1,0 +1,53 @@
+# A-direct-app  App directly (no proxy)
+# run at: 2026-12-05T12:11:59Z
+# command: hey -n 1200 -c 10 -q 8 http://127.0.0.1:8000/api/tables
+
+ Container envoy-gateway-project-pod-1-1 Running 
+ Container envoy-gateway-project-loadgen-pod1-run-8c5c5762b694 Creating 
+ Container envoy-gateway-project-loadgen-pod1-run-8c5c5762b694 Created 
+
+Summary:
+  Total:	15.5208 secs
+  Slowest:	0.5939 secs
+  Fastest:	0.0055 secs
+  Average:	0.0207 secs
+  Requests/sec:	77.3157
+  
+  Total data:	1375200 bytes
+  Size/request:	1146 bytes
+
+Response time histogram:
+  0.006 [1]	|
+  0.064 [1179]	|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  0.123 [0]	|
+  0.182 [0]	|
+  0.241 [0]	|
+  0.300 [0]	|
+  0.359 [9]	|
+  0.417 [1]	|
+  0.476 [0]	|
+  0.535 [0]	|
+  0.594 [10]	|
+
+
+Latency distribution:
+  10% in 0.0098 secs
+  25% in 0.0108 secs
+  50% in 0.0125 secs
+  75% in 0.0145 secs
+  90% in 0.0176 secs
+  95% in 0.0210 secs
+  99% in 0.3429 secs
+
+Details (average, fastest, slowest):
+  DNS+dialup:	0.0001 secs, 0.0055 secs, 0.5939 secs
+  DNS-lookup:	0.0000 secs, 0.0000 secs, 0.0000 secs
+  req write:	0.0001 secs, 0.0000 secs, 0.0175 secs
+  resp wait:	0.0195 secs, 0.0024 secs, 0.5930 secs
+  resp read:	0.0008 secs, 0.0000 secs, 0.0056 secs
+
+Status code distribution:
+  [200]	1200 responses
+
+
+

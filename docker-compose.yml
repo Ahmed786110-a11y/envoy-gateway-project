@@ -51,7 +51,7 @@ services:
     network_mode: "service:pod-1"
     volumes:
       - ./envoy/sidecar-1.yaml:/etc/envoy/sidecar.yaml:ro
-    command: ["-c", "/etc/envoy/sidecar.yaml", "--log-level", "warn"]
+    command: ["-c", "/etc/envoy/sidecar.yaml", "--log-level", "warn", "--file-flush-interval-msec", "500"]
     depends_on: [pod-1]
 
   # ---------------------------------------------------------------------------
@@ -79,7 +79,7 @@ services:
     network_mode: "service:pod-2"
     volumes:
       - ./envoy/sidecar-2.yaml:/etc/envoy/sidecar.yaml:ro
-    command: ["-c", "/etc/envoy/sidecar.yaml", "--log-level", "warn"]
+    command: ["-c", "/etc/envoy/sidecar.yaml", "--log-level", "warn", "--file-flush-interval-msec", "500"]
     depends_on: [pod-2]
 
   # ---------------------------------------------------------------------------
@@ -89,12 +89,30 @@ services:
     <<: *envoy
     volumes:
       - ./envoy/gateway.yaml:/etc/envoy/gateway.yaml:ro
-    command: ["-c", "/etc/envoy/gateway.yaml", "--log-level", "warn"]
+    command: ["-c", "/etc/envoy/gateway.yaml", "--log-level", "warn", "--file-flush-interval-msec", "500"]
     networks: [data-net]
     ports:
       - "10000:10000"              # client-facing listener
       - "127.0.0.1:9901:9901"      # gateway admin - host loopback only (no auth)
     depends_on: [sidecar-1, sidecar-2]
+
+  # ---------------------------------------------------------------------------
+  # Load generators (only started on demand, by load/run-load-test.sh):
+  #   loadgen       - on the Docker network: targets the gateway and the sidecars
+  #   loadgen-pod1  - inside pod-1: can also hit the app directly on 127.0.0.1:8000,
+  #                   to measure the latency the sidecar adds
+  # ---------------------------------------------------------------------------
+  loadgen:
+    build: ./load
+    image: loadgen-hey:1.0
+    profiles: ["load"]
+    networks: [data-net]
+
+  loadgen-pod1:
+    build: ./load
+    image: loadgen-hey:1.0
+    profiles: ["load"]
+    network_mode: "service:pod-1"
 
 networks:
   data-net:
