@@ -1,0 +1,22 @@
+# Read-only query through both proxies
+# command:  curl -X POST http://127.0.0.1:10000/api/query -H content-type: application/json --data-binary {"sql":"SELECT customer_type, COUNT(*) AS customers FROM customers GROUP BY 1 ORDER BY 1"}
+# run at:   2026-12-05T12:41:29Z
+# client:   HTTP 200 after 0.705898s
+
+## Response headers
+HTTP/1.1 200 OK
+date: Sat, 05 Dec 2026 12:41:28 GMT
+server: envoy
+content-length: 215
+content-type: application/json
+x-backend-instance: instance-1
+x-envoy-upstream-service-time: 651
+x-request-id: afb19aa3-8e49-4fd7-b0e9-33894c03c4aa
+
+## Response body (first 600 bytes)
+{"columns":["customer_type","customers"],"row_count":3,"truncated":false,"rows":[{"customer_type":"Premium","customers":19892},{"customer_type":"Regular","customers":70210},{"customer_type":"VIP","customers":9898}]}
+
+## Access-log lines carrying x-request-id: afb19aa3-8e49-4fd7-b0e9-33894c03c4aa
+## ("proxy":"gateway" = the edge gateway; "proxy":"sidecar" = a sidecar, named by "sidecar")
+{"duration_ms":642,"path":"/api/query","request_id":"afb19aa3-8e49-4fd7-b0e9-33894c03c4aa","upstream_host":"127.0.0.1:8000","upstream_service_time_ms":"635","method":"POST","response_flags":"-","response_code":200,"proxy":"sidecar","start_time":"2026-12-05T12:41:29.009Z","sidecar":"instance-1"}
+{"request_id":"afb19aa3-8e49-4fd7-b0e9-33894c03c4aa","attempts":1,"duration_ms":690,"path":"/api/query","upstream_host":"172.18.0.3:15001","start_time":"2026-12-05T12:41:28.965Z","upstream_cluster":"backend_cluster","method":"POST","backend_instance":"instance-1","protocol":"HTTP/1.1","upstream_service_time_ms":"651","response_flags":"-","proxy":"gateway","response_code":200}

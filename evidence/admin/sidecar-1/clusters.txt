@@ -10,12 +10,12 @@ local_app::high_priority::max_retries::3
 local_app::added_via_api::false
 local_app::127.0.0.1:8000::cx_active::1
 local_app::127.0.0.1:8000::cx_connect_fail::0
-local_app::127.0.0.1:8000::cx_total::5
+local_app::127.0.0.1:8000::cx_total::203
 local_app::127.0.0.1:8000::rq_active::0
-local_app::127.0.0.1:8000::rq_error::1
-local_app::127.0.0.1:8000::rq_success::5
+local_app::127.0.0.1:8000::rq_error::14
+local_app::127.0.0.1:8000::rq_success::4400
 local_app::127.0.0.1:8000::rq_timeout::0
-local_app::127.0.0.1:8000::rq_total::6
+local_app::127.0.0.1:8000::rq_total::4414
 local_app::127.0.0.1:8000::hostname::
 local_app::127.0.0.1:8000::health_flags::healthy
 local_app::127.0.0.1:8000::weight::1

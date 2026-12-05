@@ -1,0 +1,19 @@
+# Both apps just stopped, health checks have not noticed yet: each sidecar fails to connect (UF), the gateway retries and gives up (URX)
+# command:  curl http://127.0.0.1:10000/api/tables
+# run at:   2026-12-05T12:42:50Z
+# client:   HTTP 503 after 0.029440s
+
+## Response headers
+HTTP/1.1 503 Service Unavailable
+content-length: 19
+content-type: text/plain
+date: Sat, 05 Dec 2026 12:42:50 GMT
+server: envoy
+x-request-id: 37733e39-7832-40e5-912d-0a15e663de2a
+
+## Response body (first 600 bytes)
+no healthy upstream
+
+## Access-log lines carrying x-request-id: 37733e39-7832-40e5-912d-0a15e663de2a
+## ("proxy":"gateway" = the edge gateway; "proxy":"sidecar" = a sidecar, named by "sidecar")
+{"response_code":503,"upstream_host":null,"method":"GET","duration_ms":4,"upstream_service_time_ms":null,"attempts":0,"path":"/api/tables","response_flags":"UH","upstream_cluster":"backend_cluster","protocol":"HTTP/1.1","start_time":"2026-12-05T12:42:50.652Z","backend_instance":null,"proxy":"gateway","request_id":"37733e39-7832-40e5-912d-0a15e663de2a"}

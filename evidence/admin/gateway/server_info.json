@@ -1,8 +1,8 @@
 {
  "version": "f30db0a84189cf3e681687a4a2fa1788062592d0/1.31.10/Clean/RELEASE/BoringSSL",
  "state": "LIVE",
- "uptime_current_epoch": "27s",
- "uptime_all_epochs": "27s",
+ "uptime_current_epoch": "850s",
+ "uptime_all_epochs": "850s",
  "hot_restart_version": "11.104",
  "command_line_options": {
   "base_id": "0",
@@ -54,9 +54,9 @@
    },
    "metadata": {
     "revision.status": "Clean",
-    "revision.sha": "f30db0a84189cf3e681687a4a2fa1788062592d0",
+    "build.type": "RELEASE",
     "ssl.version": "BoringSSL",
-    "build.type": "RELEASE"
+    "revision.sha": "f30db0a84189cf3e681687a4a2fa1788062592d0"
    }
   },
   "extensions": [

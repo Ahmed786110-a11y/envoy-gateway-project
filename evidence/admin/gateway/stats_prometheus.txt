@@ -15,29 +15,48 @@ envoy_cluster_bind_errors{envoy_cluster_name="backend_cluster"} 0
 envoy_cluster_bind_errors{envoy_cluster_name="backend_instance_1"} 0
 envoy_cluster_bind_errors{envoy_cluster_name="backend_instance_2"} 0
 # TYPE envoy_cluster_default_total_match_count counter
-envoy_cluster_default_total_match_count{envoy_cluster_name="backend_cluster"} 12
-envoy_cluster_default_total_match_count{envoy_cluster_name="backend_instance_1"} 6
-envoy_cluster_default_total_match_count{envoy_cluster_name="backend_instance_2"} 6
+envoy_cluster_default_total_match_count{envoy_cluster_name="backend_cluster"} 340
+envoy_cluster_default_total_match_count{envoy_cluster_name="backend_instance_1"} 170
+envoy_cluster_default_total_match_count{envoy_cluster_name="backend_instance_2"} 170
 # TYPE envoy_cluster_health_check_attempt counter
-envoy_cluster_health_check_attempt{envoy_cluster_name="backend_cluster"} 12
+envoy_cluster_health_check_attempt{envoy_cluster_name="backend_cluster"} 335
 # TYPE envoy_cluster_health_check_failure counter
-envoy_cluster_health_check_failure{envoy_cluster_name="backend_cluster"} 2
+envoy_cluster_health_check_failure{envoy_cluster_name="backend_cluster"} 57
 # TYPE envoy_cluster_health_check_network_failure counter
-envoy_cluster_health_check_network_failure{envoy_cluster_name="backend_cluster"} 0
+envoy_cluster_health_check_network_failure{envoy_cluster_name="backend_cluster"} 6
 # TYPE envoy_cluster_health_check_passive_failure counter
 envoy_cluster_health_check_passive_failure{envoy_cluster_name="backend_cluster"} 0
 # TYPE envoy_cluster_health_check_success counter
-envoy_cluster_health_check_success{envoy_cluster_name="backend_cluster"} 10
+envoy_cluster_health_check_success{envoy_cluster_name="backend_cluster"} 278
 # TYPE envoy_cluster_health_check_verify_cluster counter
 envoy_cluster_health_check_verify_cluster{envoy_cluster_name="backend_cluster"} 0
 # TYPE envoy_cluster_http1_dropped_headers_with_underscores counter
 envoy_cluster_http1_dropped_headers_with_underscores{envoy_cluster_name="backend_cluster"} 0
+envoy_cluster_http1_dropped_headers_with_underscores{envoy_cluster_name="backend_instance_1"} 0
 # TYPE envoy_cluster_http1_metadata_not_supported_error counter
 envoy_cluster_http1_metadata_not_supported_error{envoy_cluster_name="backend_cluster"} 0
+envoy_cluster_http1_metadata_not_supported_error{envoy_cluster_name="backend_instance_1"} 0
 # TYPE envoy_cluster_http1_requests_rejected_with_underscores_in_headers counter
 envoy_cluster_http1_requests_rejected_with_underscores_in_headers{envoy_cluster_name="backend_cluster"} 0
+envoy_cluster_http1_requests_rejected_with_underscores_in_headers{envoy_cluster_name="backend_instance_1"} 0
 # TYPE envoy_cluster_http1_response_flood counter
 envoy_cluster_http1_response_flood{envoy_cluster_name="backend_cluster"} 0
+envoy_cluster_http1_response_flood{envoy_cluster_name="backend_instance_1"} 0
+# TYPE envoy_cluster_internal_upstream_rq counter
+envoy_cluster_internal_upstream_rq{envoy_response_code="200",envoy_cluster_name="backend_cluster"} 4768
+envoy_cluster_internal_upstream_rq{envoy_response_code="202",envoy_cluster_name="backend_cluster"} 1
+envoy_cluster_internal_upstream_rq{envoy_response_code="400",envoy_cluster_name="backend_cluster"} 2
+envoy_cluster_internal_upstream_rq{envoy_response_code="503",envoy_cluster_name="backend_cluster"} 953
+envoy_cluster_internal_upstream_rq{envoy_response_code="504",envoy_cluster_name="backend_cluster"} 43
+envoy_cluster_internal_upstream_rq{envoy_response_code="200",envoy_cluster_name="backend_instance_1"} 11
+# TYPE envoy_cluster_internal_upstream_rq_completed counter
+envoy_cluster_internal_upstream_rq_completed{envoy_cluster_name="backend_cluster"} 5767
+envoy_cluster_internal_upstream_rq_completed{envoy_cluster_name="backend_instance_1"} 11
+# TYPE envoy_cluster_internal_upstream_rq_xx counter
+envoy_cluster_internal_upstream_rq_xx{envoy_response_code_class="2",envoy_cluster_name="backend_cluster"} 4769
+envoy_cluster_internal_upstream_rq_xx{envoy_response_code_class="4",envoy_cluster_name="backend_cluster"} 2
+envoy_cluster_internal_upstream_rq_xx{envoy_response_code_class="5",envoy_cluster_name="backend_cluster"} 996
+envoy_cluster_internal_upstream_rq_xx{envoy_response_code_class="2",envoy_cluster_name="backend_instance_1"} 11
 # TYPE envoy_cluster_lb_healthy_panic counter
 envoy_cluster_lb_healthy_panic{envoy_cluster_name="backend_cluster"} 0
 envoy_cluster_lb_healthy_panic{envoy_cluster_name="backend_instance_1"} 0
@@ -102,14 +121,20 @@ envoy_cluster_membership_change{envoy_cluster_name="backend_instance_2"} 1
 envoy_cluster_original_dst_host_invalid{envoy_cluster_name="backend_cluster"} 0
 envoy_cluster_original_dst_host_invalid{envoy_cluster_name="backend_instance_1"} 0
 envoy_cluster_original_dst_host_invalid{envoy_cluster_name="backend_instance_2"} 0
+# TYPE envoy_cluster_retry_upstream_rq counter
+envoy_cluster_retry_upstream_rq{envoy_response_code="503",envoy_cluster_name="backend_cluster"} 27
+# TYPE envoy_cluster_retry_upstream_rq_completed counter
+envoy_cluster_retry_upstream_rq_completed{envoy_cluster_name="backend_cluster"} 27
+# TYPE envoy_cluster_retry_upstream_rq_xx counter
+envoy_cluster_retry_upstream_rq_xx{envoy_response_code_class="5",envoy_cluster_name="backend_cluster"} 27
 # TYPE envoy_cluster_retry_or_shadow_abandoned counter
 envoy_cluster_retry_or_shadow_abandoned{envoy_cluster_name="backend_cluster"} 0
 envoy_cluster_retry_or_shadow_abandoned{envoy_cluster_name="backend_instance_1"} 0
 envoy_cluster_retry_or_shadow_abandoned{envoy_cluster_name="backend_instance_2"} 0
 # TYPE envoy_cluster_update_attempt counter
-envoy_cluster_update_attempt{envoy_cluster_name="backend_cluster"} 12
-envoy_cluster_update_attempt{envoy_cluster_name="backend_instance_1"} 6
-envoy_cluster_update_attempt{envoy_cluster_name="backend_instance_2"} 6
+envoy_cluster_update_attempt{envoy_cluster_name="backend_cluster"} 340
+envoy_cluster_update_attempt{envoy_cluster_name="backend_instance_1"} 170
+envoy_cluster_update_attempt{envoy_cluster_name="backend_instance_2"} 170
 # TYPE envoy_cluster_update_empty counter
 envoy_cluster_update_empty{envoy_cluster_name="backend_cluster"} 0
 envoy_cluster_update_empty{envoy_cluster_name="backend_instance_1"} 0
@@ -119,13 +144,13 @@ envoy_cluster_update_failure{envoy_cluster_name="backend_cluster"} 0
 envoy_cluster_update_failure{envoy_cluster_name="backend_instance_1"} 0
 envoy_cluster_update_failure{envoy_cluster_name="backend_instance_2"} 0
 # TYPE envoy_cluster_update_no_rebuild counter
-envoy_cluster_update_no_rebuild{envoy_cluster_name="backend_cluster"} 10
-envoy_cluster_update_no_rebuild{envoy_cluster_name="backend_instance_1"} 5
-envoy_cluster_update_no_rebuild{envoy_cluster_name="backend_instance_2"} 5
+envoy_cluster_update_no_rebuild{envoy_cluster_name="backend_cluster"} 338
+envoy_cluster_update_no_rebuild{envoy_cluster_name="backend_instance_1"} 169
+envoy_cluster_update_no_rebuild{envoy_cluster_name="backend_instance_2"} 169
 # TYPE envoy_cluster_update_success counter
-envoy_cluster_update_success{envoy_cluster_name="backend_cluster"} 12
-envoy_cluster_update_success{envoy_cluster_name="backend_instance_1"} 6
-envoy_cluster_update_success{envoy_cluster_name="backend_instance_2"} 6
+envoy_cluster_update_success{envoy_cluster_name="backend_cluster"} 340
+envoy_cluster_update_success{envoy_cluster_name="backend_instance_1"} 170
+envoy_cluster_update_success{envoy_cluster_name="backend_instance_2"} 170
 # TYPE envoy_cluster_upstream_cx_close_notify counter
 envoy_cluster_upstream_cx_close_notify{envoy_cluster_name="backend_cluster"} 0
 envoy_cluster_upstream_cx_close_notify{envoy_cluster_name="backend_instance_1"} 0
@@ -135,7 +160,7 @@ envoy_cluster_upstream_cx_connect_attempts_exceeded{envoy_cluster_name="backend_
 envoy_cluster_upstream_cx_connect_attempts_exceeded{envoy_cluster_name="backend_instance_1"} 0
 envoy_cluster_upstream_cx_connect_attempts_exceeded{envoy_cluster_name="backend_instance_2"} 0
 # TYPE envoy_cluster_upstream_cx_connect_fail counter
-envoy_cluster_upstream_cx_connect_fail{envoy_cluster_name="backend_cluster"} 0
+envoy_cluster_upstream_cx_connect_fail{envoy_cluster_name="backend_cluster"} 4
 envoy_cluster_upstream_cx_connect_fail{envoy_cluster_name="backend_instance_1"} 0
 envoy_cluster_upstream_cx_connect_fail{envoy_cluster_name="backend_instance_2"} 0
 # TYPE envoy_cluster_upstream_cx_connect_timeout counter
@@ -147,19 +172,19 @@ envoy_cluster_upstream_cx_connect_with_0_rtt{envoy_cluster_name="backend_cluster
 envoy_cluster_upstream_cx_connect_with_0_rtt{envoy_cluster_name="backend_instance_1"} 0
 envoy_cluster_upstream_cx_connect_with_0_rtt{envoy_cluster_name="backend_instance_2"} 0
 # TYPE envoy_cluster_upstream_cx_destroy counter
-envoy_cluster_upstream_cx_destroy{envoy_cluster_name="backend_cluster"} 0
+envoy_cluster_upstream_cx_destroy{envoy_cluster_name="backend_cluster"} 377
 envoy_cluster_upstream_cx_destroy{envoy_cluster_name="backend_instance_1"} 0
 envoy_cluster_upstream_cx_destroy{envoy_cluster_name="backend_instance_2"} 0
 # TYPE envoy_cluster_upstream_cx_destroy_local counter
-envoy_cluster_upstream_cx_destroy_local{envoy_cluster_name="backend_cluster"} 0
+envoy_cluster_upstream_cx_destroy_local{envoy_cluster_name="backend_cluster"} 372
 envoy_cluster_upstream_cx_destroy_local{envoy_cluster_name="backend_instance_1"} 0
 envoy_cluster_upstream_cx_destroy_local{envoy_cluster_name="backend_instance_2"} 0
 # TYPE envoy_cluster_upstream_cx_destroy_local_with_active_rq counter
-envoy_cluster_upstream_cx_destroy_local_with_active_rq{envoy_cluster_name="backend_cluster"} 0
+envoy_cluster_upstream_cx_destroy_local_with_active_rq{envoy_cluster_name="backend_cluster"} 82
 envoy_cluster_upstream_cx_destroy_local_with_active_rq{envoy_cluster_name="backend_instance_1"} 0
 envoy_cluster_upstream_cx_destroy_local_with_active_rq{envoy_cluster_name="backend_instance_2"} 0
 # TYPE envoy_cluster_upstream_cx_destroy_remote counter
-envoy_cluster_upstream_cx_destroy_remote{envoy_cluster_name="backend_cluster"} 0
+envoy_cluster_upstream_cx_destroy_remote{envoy_cluster_name="backend_cluster"} 5
 envoy_cluster_upstream_cx_destroy_remote{envoy_cluster_name="backend_instance_1"} 0
 envoy_cluster_upstream_cx_destroy_remote{envoy_cluster_name="backend_instance_2"} 0
 # TYPE envoy_cluster_upstream_cx_destroy_remote_with_active_rq counter
@@ -167,12 +192,12 @@ envoy_cluster_upstream_cx_destroy_remote_with_active_rq{envoy_cluster_name="back
 envoy_cluster_upstream_cx_destroy_remote_with_active_rq{envoy_cluster_name="backend_instance_1"} 0
 envoy_cluster_upstream_cx_destroy_remote_with_active_rq{envoy_cluster_name="backend_instance_2"} 0
 # TYPE envoy_cluster_upstream_cx_destroy_with_active_rq counter
-envoy_cluster_upstream_cx_destroy_with_active_rq{envoy_cluster_name="backend_cluster"} 0
+envoy_cluster_upstream_cx_destroy_with_active_rq{envoy_cluster_name="backend_cluster"} 82
 envoy_cluster_upstream_cx_destroy_with_active_rq{envoy_cluster_name="backend_instance_1"} 0
 envoy_cluster_upstream_cx_destroy_with_active_rq{envoy_cluster_name="backend_instance_2"} 0
 # TYPE envoy_cluster_upstream_cx_http1_total counter
-envoy_cluster_upstream_cx_http1_total{envoy_cluster_name="backend_cluster"} 0
-envoy_cluster_upstream_cx_http1_total{envoy_cluster_name="backend_instance_1"} 0
+envoy_cluster_upstream_cx_http1_total{envoy_cluster_name="backend_cluster"} 377
+envoy_cluster_upstream_cx_http1_total{envoy_cluster_name="backend_instance_1"} 1
 envoy_cluster_upstream_cx_http1_total{envoy_cluster_name="backend_instance_2"} 0
 # TYPE envoy_cluster_upstream_cx_http2_total counter
 envoy_cluster_upstream_cx_http2_total{envoy_cluster_name="backend_cluster"} 0
@@ -195,11 +220,11 @@ envoy_cluster_upstream_cx_max_requests{envoy_cluster_name="backend_cluster"} 0
 envoy_cluster_upstream_cx_max_requests{envoy_cluster_name="backend_instance_1"} 0
 envoy_cluster_upstream_cx_max_requests{envoy_cluster_name="backend_instance_2"} 0
 # TYPE envoy_cluster_upstream_cx_none_healthy counter
-envoy_cluster_upstream_cx_none_healthy{envoy_cluster_name="backend_cluster"} 0
+envoy_cluster_upstream_cx_none_healthy{envoy_cluster_name="backend_cluster"} 828
 envoy_cluster_upstream_cx_none_healthy{envoy_cluster_name="backend_instance_1"} 0
 envoy_cluster_upstream_cx_none_healthy{envoy_cluster_name="backend_instance_2"} 0
 # TYPE envoy_cluster_upstream_cx_overflow counter
-envoy_cluster_upstream_cx_overflow{envoy_cluster_name="backend_cluster"} 0
+envoy_cluster_upstream_cx_overflow{envoy_cluster_name="backend_cluster"} 149
 envoy_cluster_upstream_cx_overflow{envoy_cluster_name="backend_instance_1"} 0
 envoy_cluster_upstream_cx_overflow{envoy_cluster_name="backend_instance_2"} 0
 # TYPE envoy_cluster_upstream_cx_pool_overflow counter
@@ -211,16 +236,16 @@ envoy_cluster_upstream_cx_protocol_error{envoy_cluster_name="backend_cluster"} 0
 envoy_cluster_upstream_cx_protocol_error{envoy_cluster_name="backend_instance_1"} 0
 envoy_cluster_upstream_cx_protocol_error{envoy_cluster_name="backend_instance_2"} 0
 # TYPE envoy_cluster_upstream_cx_rx_bytes_total counter
-envoy_cluster_upstream_cx_rx_bytes_total{envoy_cluster_name="backend_cluster"} 0
-envoy_cluster_upstream_cx_rx_bytes_total{envoy_cluster_name="backend_instance_1"} 0
+envoy_cluster_upstream_cx_rx_bytes_total{envoy_cluster_name="backend_cluster"} 4026425
+envoy_cluster_upstream_cx_rx_bytes_total{envoy_cluster_name="backend_instance_1"} 5161
 envoy_cluster_upstream_cx_rx_bytes_total{envoy_cluster_name="backend_instance_2"} 0
 # TYPE envoy_cluster_upstream_cx_total counter
-envoy_cluster_upstream_cx_total{envoy_cluster_name="backend_cluster"} 0
-envoy_cluster_upstream_cx_total{envoy_cluster_name="backend_instance_1"} 0
+envoy_cluster_upstream_cx_total{envoy_cluster_name="backend_cluster"} 377
+envoy_cluster_upstream_cx_total{envoy_cluster_name="backend_instance_1"} 1
 envoy_cluster_upstream_cx_total{envoy_cluster_name="backend_instance_2"} 0
 # TYPE envoy_cluster_upstream_cx_tx_bytes_total counter
-envoy_cluster_upstream_cx_tx_bytes_total{envoy_cluster_name="backend_cluster"} 0
-envoy_cluster_upstream_cx_tx_bytes_total{envoy_cluster_name="backend_instance_1"} 0
+envoy_cluster_upstream_cx_tx_bytes_total{envoy_cluster_name="backend_cluster"} 1455989
+envoy_cluster_upstream_cx_tx_bytes_total{envoy_cluster_name="backend_instance_1"} 3553
 envoy_cluster_upstream_cx_tx_bytes_total{envoy_cluster_name="backend_instance_2"} 0
 # TYPE envoy_cluster_upstream_flow_control_backed_up_total counter
 envoy_cluster_upstream_flow_control_backed_up_total{envoy_cluster_name="backend_cluster"} 0
@@ -250,6 +275,13 @@ envoy_cluster_upstream_internal_redirect_failed_total{envoy_cluster_name="backen
 envoy_cluster_upstream_internal_redirect_succeeded_total{envoy_cluster_name="backend_cluster"} 0
 envoy_cluster_upstream_internal_redirect_succeeded_total{envoy_cluster_name="backend_instance_1"} 0
 envoy_cluster_upstream_internal_redirect_succeeded_total{envoy_cluster_name="backend_instance_2"} 0
+# TYPE envoy_cluster_upstream_rq counter
+envoy_cluster_upstream_rq{envoy_response_code="200",envoy_cluster_name="backend_cluster"} 4768
+envoy_cluster_upstream_rq{envoy_response_code="202",envoy_cluster_name="backend_cluster"} 1
+envoy_cluster_upstream_rq{envoy_response_code="400",envoy_cluster_name="backend_cluster"} 2
+envoy_cluster_upstream_rq{envoy_response_code="503",envoy_cluster_name="backend_cluster"} 953
+envoy_cluster_upstream_rq{envoy_response_code="504",envoy_cluster_name="backend_cluster"} 43
+envoy_cluster_upstream_rq{envoy_response_code="200",envoy_cluster_name="backend_instance_1"} 11
 # TYPE envoy_cluster_upstream_rq_0rtt counter
 envoy_cluster_upstream_rq_0rtt{envoy_cluster_name="backend_cluster"} 0
 envoy_cluster_upstream_rq_0rtt{envoy_cluster_name="backend_instance_1"} 0
@@ -259,8 +291,8 @@ envoy_cluster_upstream_rq_cancelled{envoy_cluster_name="backend_cluster"} 0
 envoy_cluster_upstream_rq_cancelled{envoy_cluster_name="backend_instance_1"} 0
 envoy_cluster_upstream_rq_cancelled{envoy_cluster_name="backend_instance_2"} 0
 # TYPE envoy_cluster_upstream_rq_completed counter
-envoy_cluster_upstream_rq_completed{envoy_cluster_name="backend_cluster"} 0
-envoy_cluster_upstream_rq_completed{envoy_cluster_name="backend_instance_1"} 0
+envoy_cluster_upstream_rq_completed{envoy_cluster_name="backend_cluster"} 5767
+envoy_cluster_upstream_rq_completed{envoy_cluster_name="backend_instance_1"} 11
 envoy_cluster_upstream_rq_completed{envoy_cluster_name="backend_instance_2"} 0
 # TYPE envoy_cluster_upstream_rq_maintenance_mode counter
 envoy_cluster_upstream_rq_maintenance_mode{envoy_cluster_name="backend_cluster"} 0
@@ -271,7 +303,7 @@ envoy_cluster_upstream_rq_max_duration_reached{envoy_cluster_name="backend_clust
 envoy_cluster_upstream_rq_max_duration_reached{envoy_cluster_name="backend_instance_1"} 0
 envoy_cluster_upstream_rq_max_duration_reached{envoy_cluster_name="backend_instance_2"} 0
 # TYPE envoy_cluster_upstream_rq_pending_failure_eject counter
-envoy_cluster_upstream_rq_pending_failure_eject{envoy_cluster_name="backend_cluster"} 0
+envoy_cluster_upstream_rq_pending_failure_eject{envoy_cluster_name="backend_cluster"} 4
 envoy_cluster_upstream_rq_pending_failure_eject{envoy_cluster_name="backend_instance_1"} 0
 envoy_cluster_upstream_rq_pending_failure_eject{envoy_cluster_name="backend_instance_2"} 0
 # TYPE envoy_cluster_upstream_rq_pending_overflow counter
@@ -279,23 +311,23 @@ envoy_cluster_upstream_rq_pending_overflow{envoy_cluster_name="backend_cluster"}
 envoy_cluster_upstream_rq_pending_overflow{envoy_cluster_name="backend_instance_1"} 0
 envoy_cluster_upstream_rq_pending_overflow{envoy_cluster_name="backend_instance_2"} 0
 # TYPE envoy_cluster_upstream_rq_pending_total counter
-envoy_cluster_upstream_rq_pending_total{envoy_cluster_name="backend_cluster"} 0
-envoy_cluster_upstream_rq_pending_total{envoy_cluster_name="backend_instance_1"} 0
+envoy_cluster_upstream_rq_pending_total{envoy_cluster_name="backend_cluster"} 427
+envoy_cluster_upstream_rq_pending_total{envoy_cluster_name="backend_instance_1"} 1
 envoy_cluster_upstream_rq_pending_total{envoy_cluster_name="backend_instance_2"} 0
 # TYPE envoy_cluster_upstream_rq_per_try_idle_timeout counter
 envoy_cluster_upstream_rq_per_try_idle_timeout{envoy_cluster_name="backend_cluster"} 0
 envoy_cluster_upstream_rq_per_try_idle_timeout{envoy_cluster_name="backend_instance_1"} 0
 envoy_cluster_upstream_rq_per_try_idle_timeout{envoy_cluster_name="backend_instance_2"} 0
 # TYPE envoy_cluster_upstream_rq_per_try_timeout counter
-envoy_cluster_upstream_rq_per_try_timeout{envoy_cluster_name="backend_cluster"} 0
+envoy_cluster_upstream_rq_per_try_timeout{envoy_cluster_name="backend_cluster"} 54
 envoy_cluster_upstream_rq_per_try_timeout{envoy_cluster_name="backend_instance_1"} 0
 envoy_cluster_upstream_rq_per_try_timeout{envoy_cluster_name="backend_instance_2"} 0
 # TYPE envoy_cluster_upstream_rq_retry counter
-envoy_cluster_upstream_rq_retry{envoy_cluster_name="backend_cluster"} 0
+envoy_cluster_upstream_rq_retry{envoy_cluster_name="backend_cluster"} 42
 envoy_cluster_upstream_rq_retry{envoy_cluster_name="backend_instance_1"} 0
 envoy_cluster_upstream_rq_retry{envoy_cluster_name="backend_instance_2"} 0
 # TYPE envoy_cluster_upstream_rq_retry_backoff_exponential counter
-envoy_cluster_upstream_rq_retry_backoff_exponential{envoy_cluster_name="backend_cluster"} 0
+envoy_cluster_upstream_rq_retry_backoff_exponential{envoy_cluster_name="backend_cluster"} 42
 envoy_cluster_upstream_rq_retry_backoff_exponential{envoy_cluster_name="backend_instance_1"} 0
 envoy_cluster_upstream_rq_retry_backoff_exponential{envoy_cluster_name="backend_instance_2"} 0
 # TYPE envoy_cluster_upstream_rq_retry_backoff_ratelimited counter
@@ -303,15 +335,15 @@ envoy_cluster_upstream_rq_retry_backoff_ratelimited{envoy_cluster_name="backend_
 envoy_cluster_upstream_rq_retry_backoff_ratelimited{envoy_cluster_name="backend_instance_1"} 0
 envoy_cluster_upstream_rq_retry_backoff_ratelimited{envoy_cluster_name="backend_instance_2"} 0
 # TYPE envoy_cluster_upstream_rq_retry_limit_exceeded counter
-envoy_cluster_upstream_rq_retry_limit_exceeded{envoy_cluster_name="backend_cluster"} 0
+envoy_cluster_upstream_rq_retry_limit_exceeded{envoy_cluster_name="backend_cluster"} 8
 envoy_cluster_upstream_rq_retry_limit_exceeded{envoy_cluster_name="backend_instance_1"} 0
 envoy_cluster_upstream_rq_retry_limit_exceeded{envoy_cluster_name="backend_instance_2"} 0
 # TYPE envoy_cluster_upstream_rq_retry_overflow counter
-envoy_cluster_upstream_rq_retry_overflow{envoy_cluster_name="backend_cluster"} 0
+envoy_cluster_upstream_rq_retry_overflow{envoy_cluster_name="backend_cluster"} 159
 envoy_cluster_upstream_rq_retry_overflow{envoy_cluster_name="backend_instance_1"} 0
 envoy_cluster_upstream_rq_retry_overflow{envoy_cluster_name="backend_instance_2"} 0
 # TYPE envoy_cluster_upstream_rq_retry_success counter
-envoy_cluster_upstream_rq_retry_success{envoy_cluster_name="backend_cluster"} 0
+envoy_cluster_upstream_rq_retry_success{envoy_cluster_name="backend_cluster"} 5
 envoy_cluster_upstream_rq_retry_success{envoy_cluster_name="backend_instance_1"} 0
 envoy_cluster_upstream_rq_retry_success{envoy_cluster_name="backend_instance_2"} 0
 # TYPE envoy_cluster_upstream_rq_rx_reset counter
@@ -319,17 +351,22 @@ envoy_cluster_upstream_rq_rx_reset{envoy_cluster_name="backend_cluster"} 0
 envoy_cluster_upstream_rq_rx_reset{envoy_cluster_name="backend_instance_1"} 0
 envoy_cluster_upstream_rq_rx_reset{envoy_cluster_name="backend_instance_2"} 0
 # TYPE envoy_cluster_upstream_rq_timeout counter
-envoy_cluster_upstream_rq_timeout{envoy_cluster_name="backend_cluster"} 0
+envoy_cluster_upstream_rq_timeout{envoy_cluster_name="backend_cluster"} 1
 envoy_cluster_upstream_rq_timeout{envoy_cluster_name="backend_instance_1"} 0
 envoy_cluster_upstream_rq_timeout{envoy_cluster_name="backend_instance_2"} 0
 # TYPE envoy_cluster_upstream_rq_total counter
-envoy_cluster_upstream_rq_total{envoy_cluster_name="backend_cluster"} 0
-envoy_cluster_upstream_rq_total{envoy_cluster_name="backend_instance_1"} 0
+envoy_cluster_upstream_rq_total{envoy_cluster_name="backend_cluster"} 4977
+envoy_cluster_upstream_rq_total{envoy_cluster_name="backend_instance_1"} 11
 envoy_cluster_upstream_rq_total{envoy_cluster_name="backend_instance_2"} 0
 # TYPE envoy_cluster_upstream_rq_tx_reset counter
 envoy_cluster_upstream_rq_tx_reset{envoy_cluster_name="backend_cluster"} 0
 envoy_cluster_upstream_rq_tx_reset{envoy_cluster_name="backend_instance_1"} 0
 envoy_cluster_upstream_rq_tx_reset{envoy_cluster_name="backend_instance_2"} 0
+# TYPE envoy_cluster_upstream_rq_xx counter
+envoy_cluster_upstream_rq_xx{envoy_response_code_class="2",envoy_cluster_name="backend_cluster"} 4769
+envoy_cluster_upstream_rq_xx{envoy_response_code_class="4",envoy_cluster_name="backend_cluster"} 2
+envoy_cluster_upstream_rq_xx{envoy_response_code_class="5",envoy_cluster_name="backend_cluster"} 996
+envoy_cluster_upstream_rq_xx{envoy_response_code_class="2",envoy_cluster_name="backend_instance_1"} 11
 # TYPE envoy_cluster_manager_cluster_added counter
 envoy_cluster_manager_cluster_added{} 3
 # TYPE envoy_cluster_manager_cluster_modified counter
@@ -337,39 +374,39 @@ envoy_cluster_manager_cluster_modified{} 0
 # TYPE envoy_cluster_manager_cluster_removed counter
 envoy_cluster_manager_cluster_removed{} 0
 # TYPE envoy_cluster_manager_cluster_updated counter
-envoy_cluster_manager_cluster_updated{} 5
+envoy_cluster_manager_cluster_updated{} 67
 # TYPE envoy_cluster_manager_cluster_updated_via_merge counter
-envoy_cluster_manager_cluster_updated_via_merge{} 0
+envoy_cluster_manager_cluster_updated_via_merge{} 4
 # TYPE envoy_cluster_manager_update_merge_cancelled counter
 envoy_cluster_manager_update_merge_cancelled{} 0
 # TYPE envoy_cluster_manager_update_out_of_merge_window counter
-envoy_cluster_manager_update_out_of_merge_window{} 5
+envoy_cluster_manager_update_out_of_merge_window{} 67
 # TYPE envoy_dns_cares_get_addr_failure counter
 envoy_dns_cares_get_addr_failure{} 0
 # TYPE envoy_dns_cares_not_found counter
-envoy_dns_cares_not_found{} 24
+envoy_dns_cares_not_found{} 680
 # TYPE envoy_dns_cares_resolve_total counter
-envoy_dns_cares_resolve_total{} 48
+envoy_dns_cares_resolve_total{} 1360
 # TYPE envoy_dns_cares_timeouts counter
 envoy_dns_cares_timeouts{} 0
 # TYPE envoy_envoy_overload_actions_reset_high_memory_stream_count counter
 envoy_envoy_overload_actions_reset_high_memory_stream_count{} 0
 # TYPE envoy_filesystem_flushed_by_timer counter
-envoy_filesystem_flushed_by_timer{} 55
+envoy_filesystem_flushed_by_timer{} 1699
 # TYPE envoy_filesystem_reopen_failed counter
 envoy_filesystem_reopen_failed{} 0
 # TYPE envoy_filesystem_write_buffered counter
-envoy_filesystem_write_buffered{} 0
+envoy_filesystem_write_buffered{} 6966
 # TYPE envoy_filesystem_write_completed counter
-envoy_filesystem_write_completed{} 0
+envoy_filesystem_write_completed{} 731
 # TYPE envoy_filesystem_write_failed counter
 envoy_filesystem_write_failed{} 0
 # TYPE envoy_http_downstream_cx_delayed_close_timeout counter
 envoy_http_downstream_cx_delayed_close_timeout{envoy_http_conn_manager_prefix="admin"} 0
 envoy_http_downstream_cx_delayed_close_timeout{envoy_http_conn_manager_prefix="edge_http"} 0
 # TYPE envoy_http_downstream_cx_destroy counter
-envoy_http_downstream_cx_destroy{envoy_http_conn_manager_prefix="admin"} 7
-envoy_http_downstream_cx_destroy{envoy_http_conn_manager_prefix="edge_http"} 0
+envoy_http_downstream_cx_destroy{envoy_http_conn_manager_prefix="admin"} 67
+envoy_http_downstream_cx_destroy{envoy_http_conn_manager_prefix="edge_http"} 432
 # TYPE envoy_http_downstream_cx_destroy_active_rq counter
 envoy_http_downstream_cx_destroy_active_rq{envoy_http_conn_manager_prefix="admin"} 0
 envoy_http_downstream_cx_destroy_active_rq{envoy_http_conn_manager_prefix="edge_http"} 0
@@ -380,8 +417,8 @@ envoy_http_downstream_cx_destroy_local{envoy_http_conn_manager_prefix="edge_http
 envoy_http_downstream_cx_destroy_local_active_rq{envoy_http_conn_manager_prefix="admin"} 0
 envoy_http_downstream_cx_destroy_local_active_rq{envoy_http_conn_manager_prefix="edge_http"} 0
 # TYPE envoy_http_downstream_cx_destroy_remote counter
-envoy_http_downstream_cx_destroy_remote{envoy_http_conn_manager_prefix="admin"} 7
-envoy_http_downstream_cx_destroy_remote{envoy_http_conn_manager_prefix="edge_http"} 0
+envoy_http_downstream_cx_destroy_remote{envoy_http_conn_manager_prefix="admin"} 67
+envoy_http_downstream_cx_destroy_remote{envoy_http_conn_manager_prefix="edge_http"} 432
 # TYPE envoy_http_downstream_cx_destroy_remote_active_rq counter
 envoy_http_downstream_cx_destroy_remote_active_rq{envoy_http_conn_manager_prefix="admin"} 0
 envoy_http_downstream_cx_destroy_remote_active_rq{envoy_http_conn_manager_prefix="edge_http"} 0
@@ -389,8 +426,8 @@ envoy_http_downstream_cx_destroy_remote_active_rq{envoy_http_conn_manager_prefix
 envoy_http_downstream_cx_drain_close{envoy_http_conn_manager_prefix="admin"} 0
 envoy_http_downstream_cx_drain_close{envoy_http_conn_manager_prefix="edge_http"} 0
 # TYPE envoy_http_downstream_cx_http1_total counter
-envoy_http_downstream_cx_http1_total{envoy_http_conn_manager_prefix="admin"} 8
-envoy_http_downstream_cx_http1_total{envoy_http_conn_manager_prefix="edge_http"} 0
+envoy_http_downstream_cx_http1_total{envoy_http_conn_manager_prefix="admin"} 68
+envoy_http_downstream_cx_http1_total{envoy_http_conn_manager_prefix="edge_http"} 432
 # TYPE envoy_http_downstream_cx_http2_total counter
 envoy_http_downstream_cx_http2_total{envoy_http_conn_manager_prefix="admin"} 0
 envoy_http_downstream_cx_http2_total{envoy_http_conn_manager_prefix="edge_http"} 0
@@ -413,17 +450,17 @@ envoy_http_downstream_cx_overload_disable_keepalive{envoy_http_conn_manager_pref
 envoy_http_downstream_cx_protocol_error{envoy_http_conn_manager_prefix="admin"} 0
 envoy_http_downstream_cx_protocol_error{envoy_http_conn_manager_prefix="edge_http"} 0
 # TYPE envoy_http_downstream_cx_rx_bytes_total counter
-envoy_http_downstream_cx_rx_bytes_total{envoy_http_conn_manager_prefix="admin"} 719
-envoy_http_downstream_cx_rx_bytes_total{envoy_http_conn_manager_prefix="edge_http"} 0
+envoy_http_downstream_cx_rx_bytes_total{envoy_http_conn_manager_prefix="admin"} 7039
+envoy_http_downstream_cx_rx_bytes_total{envoy_http_conn_manager_prefix="edge_http"} 873559
 # TYPE envoy_http_downstream_cx_ssl_total counter
 envoy_http_downstream_cx_ssl_total{envoy_http_conn_manager_prefix="admin"} 0
 envoy_http_downstream_cx_ssl_total{envoy_http_conn_manager_prefix="edge_http"} 0
 # TYPE envoy_http_downstream_cx_total counter
-envoy_http_downstream_cx_total{envoy_http_conn_manager_prefix="admin"} 8
-envoy_http_downstream_cx_total{envoy_http_conn_manager_prefix="edge_http"} 0
+envoy_http_downstream_cx_total{envoy_http_conn_manager_prefix="admin"} 68
+envoy_http_downstream_cx_total{envoy_http_conn_manager_prefix="edge_http"} 432
 # TYPE envoy_http_downstream_cx_tx_bytes_total counter
-envoy_http_downstream_cx_tx_bytes_total{envoy_http_conn_manager_prefix="admin"} 199598
-envoy_http_downstream_cx_tx_bytes_total{envoy_http_conn_manager_prefix="edge_http"} 0
+envoy_http_downstream_cx_tx_bytes_total{envoy_http_conn_manager_prefix="admin"} 823719
+envoy_http_downstream_cx_tx_bytes_total{envoy_http_conn_manager_prefix="edge_http"} 4734016
 # TYPE envoy_http_downstream_cx_upgrades_total counter
 envoy_http_downstream_cx_upgrades_total{envoy_http_conn_manager_prefix="admin"} 0
 envoy_http_downstream_cx_upgrades_total{envoy_http_conn_manager_prefix="edge_http"} 0
@@ -434,8 +471,8 @@ envoy_http_downstream_flow_control_paused_reading_total{envoy_http_conn_manager_
 envoy_http_downstream_flow_control_resumed_reading_total{envoy_http_conn_manager_prefix="admin"} 0
 envoy_http_downstream_flow_control_resumed_reading_total{envoy_http_conn_manager_prefix="edge_http"} 0
 # TYPE envoy_http_downstream_rq_completed counter
-envoy_http_downstream_rq_completed{envoy_http_conn_manager_prefix="admin"} 7
-envoy_http_downstream_rq_completed{envoy_http_conn_manager_prefix="edge_http"} 0
+envoy_http_downstream_rq_completed{envoy_http_conn_manager_prefix="admin"} 67
+envoy_http_downstream_rq_completed{envoy_http_conn_manager_prefix="edge_http"} 6966
 # TYPE envoy_http_downstream_rq_failed_path_normalization counter
 envoy_http_downstream_rq_failed_path_normalization{envoy_http_conn_manager_prefix="admin"} 0
 envoy_http_downstream_rq_failed_path_normalization{envoy_http_conn_manager_prefix="edge_http"} 0
@@ -443,8 +480,8 @@ envoy_http_downstream_rq_failed_path_normalization{envoy_http_conn_manager_prefi
 envoy_http_downstream_rq_header_timeout{envoy_http_conn_manager_prefix="admin"} 0
 envoy_http_downstream_rq_header_timeout{envoy_http_conn_manager_prefix="edge_http"} 0
 # TYPE envoy_http_downstream_rq_http1_total counter
-envoy_http_downstream_rq_http1_total{envoy_http_conn_manager_prefix="admin"} 8
-envoy_http_downstream_rq_http1_total{envoy_http_conn_manager_prefix="edge_http"} 0
+envoy_http_downstream_rq_http1_total{envoy_http_conn_manager_prefix="admin"} 68
+envoy_http_downstream_rq_http1_total{envoy_http_conn_manager_prefix="edge_http"} 6966
 # TYPE envoy_http_downstream_rq_http2_total counter
 envoy_http_downstream_rq_http2_total{envoy_http_conn_manager_prefix="admin"} 0
 envoy_http_downstream_rq_http2_total{envoy_http_conn_manager_prefix="edge_http"} 0
@@ -485,8 +522,8 @@ envoy_http_downstream_rq_too_large{envoy_http_conn_manager_prefix="edge_http"} 0
 envoy_http_downstream_rq_too_many_premature_resets{envoy_http_conn_manager_prefix="admin"} 0
 envoy_http_downstream_rq_too_many_premature_resets{envoy_http_conn_manager_prefix="edge_http"} 0
 # TYPE envoy_http_downstream_rq_total counter
-envoy_http_downstream_rq_total{envoy_http_conn_manager_prefix="admin"} 8
-envoy_http_downstream_rq_total{envoy_http_conn_manager_prefix="edge_http"} 0
+envoy_http_downstream_rq_total{envoy_http_conn_manager_prefix="admin"} 68
+envoy_http_downstream_rq_total{envoy_http_conn_manager_prefix="edge_http"} 6966
 # TYPE envoy_http_downstream_rq_tx_reset counter
 envoy_http_downstream_rq_tx_reset{envoy_http_conn_manager_prefix="admin"} 0
 envoy_http_downstream_rq_tx_reset{envoy_http_conn_manager_prefix="edge_http"} 0
@@ -495,21 +532,21 @@ envoy_http_downstream_rq_ws_on_non_ws_route{envoy_http_conn_manager_prefix="admi
 envoy_http_downstream_rq_ws_on_non_ws_route{envoy_http_conn_manager_prefix="edge_http"} 0
 # TYPE envoy_http_downstream_rq_xx counter
 envoy_http_downstream_rq_xx{envoy_response_code_class="1",envoy_http_conn_manager_prefix="admin"} 0
-envoy_http_downstream_rq_xx{envoy_response_code_class="2",envoy_http_conn_manager_prefix="admin"} 7
+envoy_http_downstream_rq_xx{envoy_response_code_class="2",envoy_http_conn_manager_prefix="admin"} 67
 envoy_http_downstream_rq_xx{envoy_response_code_class="3",envoy_http_conn_manager_prefix="admin"} 0
 envoy_http_downstream_rq_xx{envoy_response_code_class="4",envoy_http_conn_manager_prefix="admin"} 0
 envoy_http_downstream_rq_xx{envoy_response_code_class="5",envoy_http_conn_manager_prefix="admin"} 0
 envoy_http_downstream_rq_xx{envoy_response_code_class="1",envoy_http_conn_manager_prefix="edge_http"} 0
-envoy_http_downstream_rq_xx{envoy_response_code_class="2",envoy_http_conn_manager_prefix="edge_http"} 0
+envoy_http_downstream_rq_xx{envoy_response_code_class="2",envoy_http_conn_manager_prefix="edge_http"} 4780
 envoy_http_downstream_rq_xx{envoy_response_code_class="3",envoy_http_conn_manager_prefix="edge_http"} 0
-envoy_http_downstream_rq_xx{envoy_response_code_class="4",envoy_http_conn_manager_prefix="edge_http"} 0
-envoy_http_downstream_rq_xx{envoy_response_code_class="5",envoy_http_conn_manager_prefix="edge_http"} 0
+envoy_http_downstream_rq_xx{envoy_response_code_class="4",envoy_http_conn_manager_prefix="edge_http"} 1188
+envoy_http_downstream_rq_xx{envoy_response_code_class="5",envoy_http_conn_manager_prefix="edge_http"} 998
 # TYPE envoy_http_no_cluster counter
 envoy_http_no_cluster{envoy_http_conn_manager_prefix="async-client"} 0
 envoy_http_no_cluster{envoy_http_conn_manager_prefix="edge_http"} 0
 # TYPE envoy_http_no_route counter
 envoy_http_no_route{envoy_http_conn_manager_prefix="async-client"} 0
-envoy_http_no_route{envoy_http_conn_manager_prefix="edge_http"} 0
+envoy_http_no_route{envoy_http_conn_manager_prefix="edge_http"} 2
 # TYPE envoy_http_passthrough_internal_redirect_bad_location counter
 envoy_http_passthrough_internal_redirect_bad_location{envoy_http_conn_manager_prefix="async-client"} 0
 envoy_http_passthrough_internal_redirect_bad_location{envoy_http_conn_manager_prefix="edge_http"} 0
@@ -527,7 +564,7 @@ envoy_http_passthrough_internal_redirect_unsafe_scheme{envoy_http_conn_manager_p
 envoy_http_passthrough_internal_redirect_unsafe_scheme{envoy_http_conn_manager_prefix="edge_http"} 0
 # TYPE envoy_http_rq_direct_response counter
 envoy_http_rq_direct_response{envoy_http_conn_manager_prefix="async-client"} 0
-envoy_http_rq_direct_response{envoy_http_conn_manager_prefix="edge_http"} 0
+envoy_http_rq_direct_response{envoy_http_conn_manager_prefix="edge_http"} 2
 # TYPE envoy_http_rq_overload_local_reply counter
 envoy_http_rq_overload_local_reply{envoy_http_conn_manager_prefix="async-client"} 0
 envoy_http_rq_overload_local_reply{envoy_http_conn_manager_prefix="edge_http"} 0
@@ -539,7 +576,7 @@ envoy_http_rq_reset_after_downstream_response_started{envoy_http_conn_manager_pr
 envoy_http_rq_reset_after_downstream_response_started{envoy_http_conn_manager_prefix="edge_http"} 0
 # TYPE envoy_http_rq_total counter
 envoy_http_rq_total{envoy_http_conn_manager_prefix="async-client"} 0
-envoy_http_rq_total{envoy_http_conn_manager_prefix="edge_http"} 0
+envoy_http_rq_total{envoy_http_conn_manager_prefix="edge_http"} 5782
 # TYPE envoy_http_rs_too_large counter
 envoy_http_rs_too_large{envoy_http_conn_manager_prefix="admin"} 0
 envoy_http_rs_too_large{envoy_http_conn_manager_prefix="edge_http"} 0
@@ -562,21 +599,21 @@ envoy_http1_requests_rejected_with_underscores_in_headers{} 0
 # TYPE envoy_http1_response_flood counter
 envoy_http1_response_flood{} 0
 # TYPE envoy_http_local_rate_limit_enabled counter
-envoy_http_local_rate_limit_enabled{envoy_local_http_ratelimit_prefix="edge_rate_limiter"} 0
+envoy_http_local_rate_limit_enabled{envoy_local_http_ratelimit_prefix="edge_rate_limiter"} 6966
 # TYPE envoy_http_local_rate_limit_enforced counter
-envoy_http_local_rate_limit_enforced{envoy_local_http_ratelimit_prefix="edge_rate_limiter"} 0
+envoy_http_local_rate_limit_enforced{envoy_local_http_ratelimit_prefix="edge_rate_limiter"} 1184
 # TYPE envoy_http_local_rate_limit_ok counter
-envoy_http_local_rate_limit_ok{envoy_local_http_ratelimit_prefix="edge_rate_limiter"} 0
+envoy_http_local_rate_limit_ok{envoy_local_http_ratelimit_prefix="edge_rate_limiter"} 5782
 # TYPE envoy_http_local_rate_limit_rate_limited counter
-envoy_http_local_rate_limit_rate_limited{envoy_local_http_ratelimit_prefix="edge_rate_limiter"} 0
+envoy_http_local_rate_limit_rate_limited{envoy_local_http_ratelimit_prefix="edge_rate_limiter"} 1184
 # TYPE envoy_listener_admin_downstream_cx_destroy counter
-envoy_listener_admin_downstream_cx_destroy{} 7
+envoy_listener_admin_downstream_cx_destroy{} 67
 # TYPE envoy_listener_admin_downstream_cx_overflow counter
 envoy_listener_admin_downstream_cx_overflow{} 0
 # TYPE envoy_listener_admin_downstream_cx_overload_reject counter
 envoy_listener_admin_downstream_cx_overload_reject{} 0
 # TYPE envoy_listener_admin_downstream_cx_total counter
-envoy_listener_admin_downstream_cx_total{} 8
+envoy_listener_admin_downstream_cx_total{} 68
 # TYPE envoy_listener_admin_downstream_cx_transport_socket_connect_timeout counter
 envoy_listener_admin_downstream_cx_transport_socket_connect_timeout{} 0
 # TYPE envoy_listener_admin_downstream_global_cx_overflow counter
@@ -588,25 +625,25 @@ envoy_listener_admin_downstream_listener_filter_remote_close{} 0
 # TYPE envoy_listener_admin_downstream_pre_cx_timeout counter
 envoy_listener_admin_downstream_pre_cx_timeout{} 0
 # TYPE envoy_listener_admin_http_downstream_rq_completed counter
-envoy_listener_admin_http_downstream_rq_completed{envoy_http_conn_manager_prefix="admin"} 7
+envoy_listener_admin_http_downstream_rq_completed{envoy_http_conn_manager_prefix="admin"} 67
 # TYPE envoy_listener_admin_http_downstream_rq_xx counter
 envoy_listener_admin_http_downstream_rq_xx{envoy_response_code_class="1",envoy_http_conn_manager_prefix="admin"} 0
-envoy_listener_admin_http_downstream_rq_xx{envoy_response_code_class="2",envoy_http_conn_manager_prefix="admin"} 7
+envoy_listener_admin_http_downstream_rq_xx{envoy_response_code_class="2",envoy_http_conn_manager_prefix="admin"} 67
 envoy_listener_admin_http_downstream_rq_xx{envoy_response_code_class="3",envoy_http_conn_manager_prefix="admin"} 0
 envoy_listener_admin_http_downstream_rq_xx{envoy_response_code_class="4",envoy_http_conn_manager_prefix="admin"} 0
 envoy_listener_admin_http_downstream_rq_xx{envoy_response_code_class="5",envoy_http_conn_manager_prefix="admin"} 0
 # TYPE envoy_listener_admin_main_thread_downstream_cx_total counter
-envoy_listener_admin_main_thread_downstream_cx_total{} 8
+envoy_listener_admin_main_thread_downstream_cx_total{} 68
 # TYPE envoy_listener_admin_no_filter_chain_match counter
 envoy_listener_admin_no_filter_chain_match{} 0
 # TYPE envoy_listener_downstream_cx_destroy counter
-envoy_listener_downstream_cx_destroy{envoy_listener_address="0.0.0.0_10000"} 0
+envoy_listener_downstream_cx_destroy{envoy_listener_address="0.0.0.0_10000"} 432
 # TYPE envoy_listener_downstream_cx_overflow counter
 envoy_listener_downstream_cx_overflow{envoy_listener_address="0.0.0.0_10000"} 0
 # TYPE envoy_listener_downstream_cx_overload_reject counter
 envoy_listener_downstream_cx_overload_reject{envoy_listener_address="0.0.0.0_10000"} 0
 # TYPE envoy_listener_downstream_cx_total counter
-envoy_listener_downstream_cx_total{envoy_listener_address="0.0.0.0_10000"} 0
+envoy_listener_downstream_cx_total{envoy_listener_address="0.0.0.0_10000"} 432
 # TYPE envoy_listener_downstream_cx_transport_socket_connect_timeout counter
 envoy_listener_downstream_cx_transport_socket_connect_timeout{envoy_listener_address="0.0.0.0_10000"} 0
 # TYPE envoy_listener_downstream_global_cx_overflow counter
@@ -620,30 +657,30 @@ envoy_listener_downstream_pre_cx_timeout{envoy_listener_address="0.0.0.0_10000"}
 # TYPE envoy_listener_extension_config_missing counter
 envoy_listener_extension_config_missing{envoy_listener_address="0.0.0.0_10000"} 0
 # TYPE envoy_listener_http_downstream_rq_completed counter
-envoy_listener_http_downstream_rq_completed{envoy_http_conn_manager_prefix="edge_http",envoy_listener_address="0.0.0.0_10000"} 0
+envoy_listener_http_downstream_rq_completed{envoy_http_conn_manager_prefix="edge_http",envoy_listener_address="0.0.0.0_10000"} 6966
 # TYPE envoy_listener_http_downstream_rq_xx counter
 envoy_listener_http_downstream_rq_xx{envoy_response_code_class="1",envoy_http_conn_manager_prefix="edge_http",envoy_listener_address="0.0.0.0_10000"} 0
-envoy_listener_http_downstream_rq_xx{envoy_response_code_class="2",envoy_http_conn_manager_prefix="edge_http",envoy_listener_address="0.0.0.0_10000"} 0
+envoy_listener_http_downstream_rq_xx{envoy_response_code_class="2",envoy_http_conn_manager_prefix="edge_http",envoy_listener_address="0.0.0.0_10000"} 4780
 envoy_listener_http_downstream_rq_xx{envoy_response_code_class="3",envoy_http_conn_manager_prefix="edge_http",envoy_listener_address="0.0.0.0_10000"} 0
-envoy_listener_http_downstream_rq_xx{envoy_response_code_class="4",envoy_http_conn_manager_prefix="edge_http",envoy_listener_address="0.0.0.0_10000"} 0
-envoy_listener_http_downstream_rq_xx{envoy_response_code_class="5",envoy_http_conn_manager_prefix="edge_http",envoy_listener_address="0.0.0.0_10000"} 0
+envoy_listener_http_downstream_rq_xx{envoy_response_code_class="4",envoy_http_conn_manager_prefix="edge_http",envoy_listener_address="0.0.0.0_10000"} 1188
+envoy_listener_http_downstream_rq_xx{envoy_response_code_class="5",envoy_http_conn_manager_prefix="edge_http",envoy_listener_address="0.0.0.0_10000"} 998
 # TYPE envoy_listener_network_extension_config_missing counter
 envoy_listener_network_extension_config_missing{envoy_listener_address="0.0.0.0_10000"} 0
 # TYPE envoy_listener_no_filter_chain_match counter
 envoy_listener_no_filter_chain_match{envoy_listener_address="0.0.0.0_10000"} 0
 # TYPE envoy_listener_worker_downstream_cx_total counter
-envoy_listener_worker_downstream_cx_total{envoy_worker_id="0",envoy_listener_address="0.0.0.0_10000"} 0
-envoy_listener_worker_downstream_cx_total{envoy_worker_id="1",envoy_listener_address="0.0.0.0_10000"} 0
-envoy_listener_worker_downstream_cx_total{envoy_worker_id="10",envoy_listener_address="0.0.0.0_10000"} 0
-envoy_listener_worker_downstream_cx_total{envoy_worker_id="11",envoy_listener_address="0.0.0.0_10000"} 0
-envoy_listener_worker_downstream_cx_total{envoy_worker_id="2",envoy_listener_address="0.0.0.0_10000"} 0
-envoy_listener_worker_downstream_cx_total{envoy_worker_id="3",envoy_listener_address="0.0.0.0_10000"} 0
-envoy_listener_worker_downstream_cx_total{envoy_worker_id="4",envoy_listener_address="0.0.0.0_10000"} 0
-envoy_listener_worker_downstream_cx_total{envoy_worker_id="5",envoy_listener_address="0.0.0.0_10000"} 0
-envoy_listener_worker_downstream_cx_total{envoy_worker_id="6",envoy_listener_address="0.0.0.0_10000"} 0
-envoy_listener_worker_downstream_cx_total{envoy_worker_id="7",envoy_listener_address="0.0.0.0_10000"} 0
-envoy_listener_worker_downstream_cx_total{envoy_worker_id="8",envoy_listener_address="0.0.0.0_10000"} 0
-envoy_listener_worker_downstream_cx_total{envoy_worker_id="9",envoy_listener_address="0.0.0.0_10000"} 0
+envoy_listener_worker_downstream_cx_total{envoy_worker_id="0",envoy_listener_address="0.0.0.0_10000"} 34
+envoy_listener_worker_downstream_cx_total{envoy_worker_id="1",envoy_listener_address="0.0.0.0_10000"} 34
+envoy_listener_worker_downstream_cx_total{envoy_worker_id="10",envoy_listener_address="0.0.0.0_10000"} 32
+envoy_listener_worker_downstream_cx_total{envoy_worker_id="11",envoy_listener_address="0.0.0.0_10000"} 34
+envoy_listener_worker_downstream_cx_total{envoy_worker_id="2",envoy_listener_address="0.0.0.0_10000"} 42
+envoy_listener_worker_downstream_cx_total{envoy_worker_id="3",envoy_listener_address="0.0.0.0_10000"} 29
+envoy_listener_worker_downstream_cx_total{envoy_worker_id="4",envoy_listener_address="0.0.0.0_10000"} 41
+envoy_listener_worker_downstream_cx_total{envoy_worker_id="5",envoy_listener_address="0.0.0.0_10000"} 32
+envoy_listener_worker_downstream_cx_total{envoy_worker_id="6",envoy_listener_address="0.0.0.0_10000"} 33
+envoy_listener_worker_downstream_cx_total{envoy_worker_id="7",envoy_listener_address="0.0.0.0_10000"} 42
+envoy_listener_worker_downstream_cx_total{envoy_worker_id="8",envoy_listener_address="0.0.0.0_10000"} 45
+envoy_listener_worker_downstream_cx_total{envoy_worker_id="9",envoy_listener_address="0.0.0.0_10000"} 34
 # TYPE envoy_listener_manager_listener_added counter
 envoy_listener_manager_listener_added{} 1
 # TYPE envoy_listener_manager_listener_create_failure counter
@@ -661,7 +698,7 @@ envoy_listener_manager_listener_stopped{} 0
 # TYPE envoy_main_thread_watchdog_mega_miss counter
 envoy_main_thread_watchdog_mega_miss{} 0
 # TYPE envoy_main_thread_watchdog_miss counter
-envoy_main_thread_watchdog_miss{} 0
+envoy_main_thread_watchdog_miss{} 2
 # TYPE envoy_runtime_deprecated_feature_use counter
 envoy_runtime_deprecated_feature_use{} 0
 # TYPE envoy_runtime_load_error counter
@@ -683,7 +720,7 @@ envoy_server_envoy_bug_failures{} 0
 # TYPE envoy_server_main_thread_watchdog_mega_miss counter
 envoy_server_main_thread_watchdog_mega_miss{} 0
 # TYPE envoy_server_main_thread_watchdog_miss counter
-envoy_server_main_thread_watchdog_miss{} 0
+envoy_server_main_thread_watchdog_miss{} 2
 # TYPE envoy_server_static_unknown_fields counter
 envoy_server_static_unknown_fields{} 0
 # TYPE envoy_server_wip_protos counter
@@ -702,24 +739,24 @@ envoy_server_worker_watchdog_mega_miss{envoy_worker_id="7"} 0
 envoy_server_worker_watchdog_mega_miss{envoy_worker_id="8"} 0
 envoy_server_worker_watchdog_mega_miss{envoy_worker_id="9"} 0
 # TYPE envoy_server_worker_watchdog_miss counter
-envoy_server_worker_watchdog_miss{envoy_worker_id="0"} 0
-envoy_server_worker_watchdog_miss{envoy_worker_id="1"} 0
-envoy_server_worker_watchdog_miss{envoy_worker_id="10"} 0
+envoy_server_worker_watchdog_miss{envoy_worker_id="0"} 2
+envoy_server_worker_watchdog_miss{envoy_worker_id="1"} 2
+envoy_server_worker_watchdog_miss{envoy_worker_id="10"} 4
 envoy_server_worker_watchdog_miss{envoy_worker_id="11"} 0
-envoy_server_worker_watchdog_miss{envoy_worker_id="2"} 0
-envoy_server_worker_watchdog_miss{envoy_worker_id="3"} 0
-envoy_server_worker_watchdog_miss{envoy_worker_id="4"} 0
-envoy_server_worker_watchdog_miss{envoy_worker_id="5"} 0
-envoy_server_worker_watchdog_miss{envoy_worker_id="6"} 0
+envoy_server_worker_watchdog_miss{envoy_worker_id="2"} 2
+envoy_server_worker_watchdog_miss{envoy_worker_id="3"} 1
+envoy_server_worker_watchdog_miss{envoy_worker_id="4"} 2
+envoy_server_worker_watchdog_miss{envoy_worker_id="5"} 1
+envoy_server_worker_watchdog_miss{envoy_worker_id="6"} 2
 envoy_server_worker_watchdog_miss{envoy_worker_id="7"} 0
 envoy_server_worker_watchdog_miss{envoy_worker_id="8"} 0
-envoy_server_worker_watchdog_miss{envoy_worker_id="9"} 0
+envoy_server_worker_watchdog_miss{envoy_worker_id="9"} 2
 # TYPE envoy_tcmalloc_released_by_timer counter
 envoy_tcmalloc_released_by_timer{} 0
 # TYPE envoy_workers_watchdog_mega_miss counter
 envoy_workers_watchdog_mega_miss{} 0
 # TYPE envoy_workers_watchdog_miss counter
-envoy_workers_watchdog_miss{} 0
+envoy_workers_watchdog_miss{} 18
 # TYPE envoy_cluster_circuit_breakers_default_cx_open gauge
 envoy_cluster_circuit_breakers_default_cx_open{envoy_cluster_name="backend_cluster"} 0
 envoy_cluster_circuit_breakers_default_cx_open{envoy_cluster_name="backend_instance_1"} 0
@@ -790,11 +827,11 @@ envoy_cluster_membership_total{envoy_cluster_name="backend_instance_1"} 1
 envoy_cluster_membership_total{envoy_cluster_name="backend_instance_2"} 1
 # TYPE envoy_cluster_upstream_cx_active gauge
 envoy_cluster_upstream_cx_active{envoy_cluster_name="backend_cluster"} 0
-envoy_cluster_upstream_cx_active{envoy_cluster_name="backend_instance_1"} 0
+envoy_cluster_upstream_cx_active{envoy_cluster_name="backend_instance_1"} 1
 envoy_cluster_upstream_cx_active{envoy_cluster_name="backend_instance_2"} 0
 # TYPE envoy_cluster_upstream_cx_rx_bytes_buffered gauge
 envoy_cluster_upstream_cx_rx_bytes_buffered{envoy_cluster_name="backend_cluster"} 0
-envoy_cluster_upstream_cx_rx_bytes_buffered{envoy_cluster_name="backend_instance_1"} 0
+envoy_cluster_upstream_cx_rx_bytes_buffered{envoy_cluster_name="backend_instance_1"} 519
 envoy_cluster_upstream_cx_rx_bytes_buffered{envoy_cluster_name="backend_instance_2"} 0
 # TYPE envoy_cluster_upstream_cx_tx_bytes_buffered gauge
 envoy_cluster_upstream_cx_tx_bytes_buffered{envoy_cluster_name="backend_cluster"} 0
@@ -905,11 +942,11 @@ envoy_server_hot_restart_generation{} 1
 # TYPE envoy_server_live gauge
 envoy_server_live{} 1
 # TYPE envoy_server_memory_allocated gauge
-envoy_server_memory_allocated{} 5432704
+envoy_server_memory_allocated{} 7505704
 # TYPE envoy_server_memory_heap_size gauge
-envoy_server_memory_heap_size{} 10485760
+envoy_server_memory_heap_size{} 20971520
 # TYPE envoy_server_memory_physical_size gauge
-envoy_server_memory_physical_size{} 15278558
+envoy_server_memory_physical_size{} 25764318
 # TYPE envoy_server_parent_connections gauge
 envoy_server_parent_connections{} 0
 # TYPE envoy_server_seconds_until_first_ocsp_response_expiring gauge
@@ -917,11 +954,11 @@ envoy_server_seconds_until_first_ocsp_response_expiring{} 0
 # TYPE envoy_server_state gauge
 envoy_server_state{} 0
 # TYPE envoy_server_stats_recent_lookups gauge
-envoy_server_stats_recent_lookups{} 2330
+envoy_server_stats_recent_lookups{} 2715
 # TYPE envoy_server_total_connections gauge
 envoy_server_total_connections{} 0
 # TYPE envoy_server_uptime gauge
-envoy_server_uptime{} 25
+envoy_server_uptime{} 847
 # TYPE envoy_server_version gauge
 envoy_server_version{} 15928752
 # TYPE envoy_thread_local_cluster_manager_main_thread_clusters_inflated gauge
@@ -939,51 +976,96 @@ envoy_thread_local_cluster_manager_worker_clusters_inflated{envoy_worker_id="6"}
 envoy_thread_local_cluster_manager_worker_clusters_inflated{envoy_worker_id="7"} 3
 envoy_thread_local_cluster_manager_worker_clusters_inflated{envoy_worker_id="8"} 3
 envoy_thread_local_cluster_manager_worker_clusters_inflated{envoy_worker_id="9"} 3
+# TYPE envoy_cluster_internal_upstream_rq_time histogram
+envoy_cluster_internal_upstream_rq_time_bucket{envoy_cluster_name="backend_cluster",le="0.5"} 11
+envoy_cluster_internal_upstream_rq_time_bucket{envoy_cluster_name="backend_cluster",le="1"} 11
+envoy_cluster_internal_upstream_rq_time_bucket{envoy_cluster_name="backend_cluster",le="5"} 62
+envoy_cluster_internal_upstream_rq_time_bucket{envoy_cluster_name="backend_cluster",le="10"} 669
+envoy_cluster_internal_upstream_rq_time_bucket{envoy_cluster_name="backend_cluster",le="25"} 2421
+envoy_cluster_internal_upstream_rq_time_bucket{envoy_cluster_name="backend_cluster",le="50"} 2529
+envoy_cluster_internal_upstream_rq_time_bucket{envoy_cluster_name="backend_cluster",le="100"} 2572
+envoy_cluster_internal_upstream_rq_time_bucket{envoy_cluster_name="backend_cluster",le="250"} 2650
+envoy_cluster_internal_upstream_rq_time_bucket{envoy_cluster_name="backend_cluster",le="500"} 2719
+envoy_cluster_internal_upstream_rq_time_bucket{envoy_cluster_name="backend_cluster",le="1000"} 4760
+envoy_cluster_internal_upstream_rq_time_bucket{envoy_cluster_name="backend_cluster",le="2500"} 4760
+envoy_cluster_internal_upstream_rq_time_bucket{envoy_cluster_name="backend_cluster",le="5000"} 4867
+envoy_cluster_internal_upstream_rq_time_bucket{envoy_cluster_name="backend_cluster",le="10000"} 4895
+envoy_cluster_internal_upstream_rq_time_bucket{envoy_cluster_name="backend_cluster",le="30000"} 4895
+envoy_cluster_internal_upstream_rq_time_bucket{envoy_cluster_name="backend_cluster",le="60000"} 4895
+envoy_cluster_internal_upstream_rq_time_bucket{envoy_cluster_name="backend_cluster",le="300000"} 4895
+envoy_cluster_internal_upstream_rq_time_bucket{envoy_cluster_name="backend_cluster",le="600000"} 4895
+envoy_cluster_internal_upstream_rq_time_bucket{envoy_cluster_name="backend_cluster",le="1800000"} 4895
+envoy_cluster_internal_upstream_rq_time_bucket{envoy_cluster_name="backend_cluster",le="3600000"} 4895
+envoy_cluster_internal_upstream_rq_time_bucket{envoy_cluster_name="backend_cluster",le="+Inf"} 4895
+envoy_cluster_internal_upstream_rq_time_sum{envoy_cluster_name="backend_cluster"} 1779161.3999999999068677425384521
+envoy_cluster_internal_upstream_rq_time_count{envoy_cluster_name="backend_cluster"} 4895
+envoy_cluster_internal_upstream_rq_time_bucket{envoy_cluster_name="backend_instance_1",le="0.5"} 0
+envoy_cluster_internal_upstream_rq_time_bucket{envoy_cluster_name="backend_instance_1",le="1"} 0
+envoy_cluster_internal_upstream_rq_time_bucket{envoy_cluster_name="backend_instance_1",le="5"} 3
+envoy_cluster_internal_upstream_rq_time_bucket{envoy_cluster_name="backend_instance_1",le="10"} 8
+envoy_cluster_internal_upstream_rq_time_bucket{envoy_cluster_name="backend_instance_1",le="25"} 9
+envoy_cluster_internal_upstream_rq_time_bucket{envoy_cluster_name="backend_instance_1",le="50"} 11
+envoy_cluster_internal_upstream_rq_time_bucket{envoy_cluster_name="backend_instance_1",le="100"} 11
+envoy_cluster_internal_upstream_rq_time_bucket{envoy_cluster_name="backend_instance_1",le="250"} 11
+envoy_cluster_internal_upstream_rq_time_bucket{envoy_cluster_name="backend_instance_1",le="500"} 11
+envoy_cluster_internal_upstream_rq_time_bucket{envoy_cluster_name="backend_instance_1",le="1000"} 11
+envoy_cluster_internal_upstream_rq_time_bucket{envoy_cluster_name="backend_instance_1",le="2500"} 11
+envoy_cluster_internal_upstream_rq_time_bucket{envoy_cluster_name="backend_instance_1",le="5000"} 11
+envoy_cluster_internal_upstream_rq_time_bucket{envoy_cluster_name="backend_instance_1",le="10000"} 11
+envoy_cluster_internal_upstream_rq_time_bucket{envoy_cluster_name="backend_instance_1",le="30000"} 11
+envoy_cluster_internal_upstream_rq_time_bucket{envoy_cluster_name="backend_instance_1",le="60000"} 11
+envoy_cluster_internal_upstream_rq_time_bucket{envoy_cluster_name="backend_instance_1",le="300000"} 11
+envoy_cluster_internal_upstream_rq_time_bucket{envoy_cluster_name="backend_instance_1",le="600000"} 11
+envoy_cluster_internal_upstream_rq_time_bucket{envoy_cluster_name="backend_instance_1",le="1800000"} 11
+envoy_cluster_internal_upstream_rq_time_bucket{envoy_cluster_name="backend_instance_1",le="3600000"} 11
+envoy_cluster_internal_upstream_rq_time_bucket{envoy_cluster_name="backend_instance_1",le="+Inf"} 11
+envoy_cluster_internal_upstream_rq_time_sum{envoy_cluster_name="backend_instance_1"} 140.9000000000000056843418860808
+envoy_cluster_internal_upstream_rq_time_count{envoy_cluster_name="backend_instance_1"} 11
 # TYPE envoy_cluster_upstream_cx_connect_ms histogram
-envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_cluster",le="0.5"} 0
-envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_cluster",le="1"} 0
-envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_cluster",le="5"} 0
-envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_cluster",le="10"} 0
-envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_cluster",le="25"} 0
-envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_cluster",le="50"} 0
-envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_cluster",le="100"} 0
-envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_cluster",le="250"} 0
-envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_cluster",le="500"} 0
-envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_cluster",le="1000"} 0
-envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_cluster",le="2500"} 0
-envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_cluster",le="5000"} 0
-envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_cluster",le="10000"} 0
-envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_cluster",le="30000"} 0
-envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_cluster",le="60000"} 0
-envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_cluster",le="300000"} 0
-envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_cluster",le="600000"} 0
-envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_cluster",le="1800000"} 0
-envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_cluster",le="3600000"} 0
-envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_cluster",le="+Inf"} 0
-envoy_cluster_upstream_cx_connect_ms_sum{envoy_cluster_name="backend_cluster"} 0
-envoy_cluster_upstream_cx_connect_ms_count{envoy_cluster_name="backend_cluster"} 0
+envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_cluster",le="0.5"} 120
+envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_cluster",le="1"} 120
+envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_cluster",le="5"} 272
+envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_cluster",le="10"} 323
+envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_cluster",le="25"} 362
+envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_cluster",le="50"} 372
+envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_cluster",le="100"} 373
+envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_cluster",le="250"} 373
+envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_cluster",le="500"} 373
+envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_cluster",le="1000"} 373
+envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_cluster",le="2500"} 373
+envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_cluster",le="5000"} 373
+envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_cluster",le="10000"} 373
+envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_cluster",le="30000"} 373
+envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_cluster",le="60000"} 373
+envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_cluster",le="300000"} 373
+envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_cluster",le="600000"} 373
+envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_cluster",le="1800000"} 373
+envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_cluster",le="3600000"} 373
+envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_cluster",le="+Inf"} 373
+envoy_cluster_upstream_cx_connect_ms_sum{envoy_cluster_name="backend_cluster"} 1625.1500000000000909494701772928
+envoy_cluster_upstream_cx_connect_ms_count{envoy_cluster_name="backend_cluster"} 373
 envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_instance_1",le="0.5"} 0
 envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_instance_1",le="1"} 0
-envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_instance_1",le="5"} 0
-envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_instance_1",le="10"} 0
-envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_instance_1",le="25"} 0
-envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_instance_1",le="50"} 0
-envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_instance_1",le="100"} 0
-envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_instance_1",le="250"} 0
-envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_instance_1",le="500"} 0
-envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_instance_1",le="1000"} 0
-envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_instance_1",le="2500"} 0
-envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_instance_1",le="5000"} 0
-envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_instance_1",le="10000"} 0
-envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_instance_1",le="30000"} 0
-envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_instance_1",le="60000"} 0
-envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_instance_1",le="300000"} 0
-envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_instance_1",le="600000"} 0
-envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_instance_1",le="1800000"} 0
-envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_instance_1",le="3600000"} 0
-envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_instance_1",le="+Inf"} 0
-envoy_cluster_upstream_cx_connect_ms_sum{envoy_cluster_name="backend_instance_1"} 0
-envoy_cluster_upstream_cx_connect_ms_count{envoy_cluster_name="backend_instance_1"} 0
+envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_instance_1",le="5"} 1
+envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_instance_1",le="10"} 1
+envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_instance_1",le="25"} 1
+envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_instance_1",le="50"} 1
+envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_instance_1",le="100"} 1
+envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_instance_1",le="250"} 1
+envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_instance_1",le="500"} 1
+envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_instance_1",le="1000"} 1
+envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_instance_1",le="2500"} 1
+envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_instance_1",le="5000"} 1
+envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_instance_1",le="10000"} 1
+envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_instance_1",le="30000"} 1
+envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_instance_1",le="60000"} 1
+envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_instance_1",le="300000"} 1
+envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_instance_1",le="600000"} 1
+envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_instance_1",le="1800000"} 1
+envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_instance_1",le="3600000"} 1
+envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_instance_1",le="+Inf"} 1
+envoy_cluster_upstream_cx_connect_ms_sum{envoy_cluster_name="backend_instance_1"} 3.049999999999999822364316059975
+envoy_cluster_upstream_cx_connect_ms_count{envoy_cluster_name="backend_instance_1"} 1
 envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_instance_2",le="0.5"} 0
 envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_instance_2",le="1"} 0
 envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_instance_2",le="5"} 0
@@ -1007,28 +1089,28 @@ envoy_cluster_upstream_cx_connect_ms_bucket{envoy_cluster_name="backend_instance
 envoy_cluster_upstream_cx_connect_ms_sum{envoy_cluster_name="backend_instance_2"} 0
 envoy_cluster_upstream_cx_connect_ms_count{envoy_cluster_name="backend_instance_2"} 0
 # TYPE envoy_cluster_upstream_cx_length_ms histogram
-envoy_cluster_upstream_cx_length_ms_bucket{envoy_cluster_name="backend_cluster",le="0.5"} 0
-envoy_cluster_upstream_cx_length_ms_bucket{envoy_cluster_name="backend_cluster",le="1"} 0
-envoy_cluster_upstream_cx_length_ms_bucket{envoy_cluster_name="backend_cluster",le="5"} 0
-envoy_cluster_upstream_cx_length_ms_bucket{envoy_cluster_name="backend_cluster",le="10"} 0
-envoy_cluster_upstream_cx_length_ms_bucket{envoy_cluster_name="backend_cluster",le="25"} 0
-envoy_cluster_upstream_cx_length_ms_bucket{envoy_cluster_name="backend_cluster",le="50"} 0
-envoy_cluster_upstream_cx_length_ms_bucket{envoy_cluster_name="backend_cluster",le="100"} 0
-envoy_cluster_upstream_cx_length_ms_bucket{envoy_cluster_name="backend_cluster",le="250"} 0
-envoy_cluster_upstream_cx_length_ms_bucket{envoy_cluster_name="backend_cluster",le="500"} 0
-envoy_cluster_upstream_cx_length_ms_bucket{envoy_cluster_name="backend_cluster",le="1000"} 0
-envoy_cluster_upstream_cx_length_ms_bucket{envoy_cluster_name="backend_cluster",le="2500"} 0
-envoy_cluster_upstream_cx_length_ms_bucket{envoy_cluster_name="backend_cluster",le="5000"} 0
-envoy_cluster_upstream_cx_length_ms_bucket{envoy_cluster_name="backend_cluster",le="10000"} 0
-envoy_cluster_upstream_cx_length_ms_bucket{envoy_cluster_name="backend_cluster",le="30000"} 0
-envoy_cluster_upstream_cx_length_ms_bucket{envoy_cluster_name="backend_cluster",le="60000"} 0
-envoy_cluster_upstream_cx_length_ms_bucket{envoy_cluster_name="backend_cluster",le="300000"} 0
-envoy_cluster_upstream_cx_length_ms_bucket{envoy_cluster_name="backend_cluster",le="600000"} 0
-envoy_cluster_upstream_cx_length_ms_bucket{envoy_cluster_name="backend_cluster",le="1800000"} 0
-envoy_cluster_upstream_cx_length_ms_bucket{envoy_cluster_name="backend_cluster",le="3600000"} 0
-envoy_cluster_upstream_cx_length_ms_bucket{envoy_cluster_name="backend_cluster",le="+Inf"} 0
-envoy_cluster_upstream_cx_length_ms_sum{envoy_cluster_name="backend_cluster"} 0
-envoy_cluster_upstream_cx_length_ms_count{envoy_cluster_name="backend_cluster"} 0
+envoy_cluster_upstream_cx_length_ms_bucket{envoy_cluster_name="backend_cluster",le="0.5"} 2
+envoy_cluster_upstream_cx_length_ms_bucket{envoy_cluster_name="backend_cluster",le="1"} 2
+envoy_cluster_upstream_cx_length_ms_bucket{envoy_cluster_name="backend_cluster",le="5"} 13
+envoy_cluster_upstream_cx_length_ms_bucket{envoy_cluster_name="backend_cluster",le="10"} 15
+envoy_cluster_upstream_cx_length_ms_bucket{envoy_cluster_name="backend_cluster",le="25"} 22
+envoy_cluster_upstream_cx_length_ms_bucket{envoy_cluster_name="backend_cluster",le="50"} 26
+envoy_cluster_upstream_cx_length_ms_bucket{envoy_cluster_name="backend_cluster",le="100"} 27
+envoy_cluster_upstream_cx_length_ms_bucket{envoy_cluster_name="backend_cluster",le="250"} 28
+envoy_cluster_upstream_cx_length_ms_bucket{envoy_cluster_name="backend_cluster",le="500"} 33
+envoy_cluster_upstream_cx_length_ms_bucket{envoy_cluster_name="backend_cluster",le="1000"} 35
+envoy_cluster_upstream_cx_length_ms_bucket{envoy_cluster_name="backend_cluster",le="2500"} 55
+envoy_cluster_upstream_cx_length_ms_bucket{envoy_cluster_name="backend_cluster",le="5000"} 84
+envoy_cluster_upstream_cx_length_ms_bucket{envoy_cluster_name="backend_cluster",le="10000"} 186
+envoy_cluster_upstream_cx_length_ms_bucket{envoy_cluster_name="backend_cluster",le="30000"} 271
+envoy_cluster_upstream_cx_length_ms_bucket{envoy_cluster_name="backend_cluster",le="60000"} 346
+envoy_cluster_upstream_cx_length_ms_bucket{envoy_cluster_name="backend_cluster",le="300000"} 377
+envoy_cluster_upstream_cx_length_ms_bucket{envoy_cluster_name="backend_cluster",le="600000"} 377
+envoy_cluster_upstream_cx_length_ms_bucket{envoy_cluster_name="backend_cluster",le="1800000"} 377
+envoy_cluster_upstream_cx_length_ms_bucket{envoy_cluster_name="backend_cluster",le="3600000"} 377
+envoy_cluster_upstream_cx_length_ms_bucket{envoy_cluster_name="backend_cluster",le="+Inf"} 377
+envoy_cluster_upstream_cx_length_ms_sum{envoy_cluster_name="backend_cluster"} 7152476.6500000003725290298461914
+envoy_cluster_upstream_cx_length_ms_count{envoy_cluster_name="backend_cluster"} 377
 envoy_cluster_upstream_cx_length_ms_bucket{envoy_cluster_name="backend_instance_1",le="0.5"} 0
 envoy_cluster_upstream_cx_length_ms_bucket{envoy_cluster_name="backend_instance_1",le="1"} 0
 envoy_cluster_upstream_cx_length_ms_bucket{envoy_cluster_name="backend_instance_1",le="5"} 0
@@ -1073,188 +1155,233 @@ envoy_cluster_upstream_cx_length_ms_bucket{envoy_cluster_name="backend_instance_
 envoy_cluster_upstream_cx_length_ms_bucket{envoy_cluster_name="backend_instance_2",le="+Inf"} 0
 envoy_cluster_upstream_cx_length_ms_sum{envoy_cluster_name="backend_instance_2"} 0
 envoy_cluster_upstream_cx_length_ms_count{envoy_cluster_name="backend_instance_2"} 0
+# TYPE envoy_cluster_upstream_rq_time histogram
+envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name="backend_cluster",le="0.5"} 11
+envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name="backend_cluster",le="1"} 11
+envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name="backend_cluster",le="5"} 62
+envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name="backend_cluster",le="10"} 669
+envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name="backend_cluster",le="25"} 2421
+envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name="backend_cluster",le="50"} 2529
+envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name="backend_cluster",le="100"} 2572
+envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name="backend_cluster",le="250"} 2650
+envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name="backend_cluster",le="500"} 2719
+envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name="backend_cluster",le="1000"} 4760
+envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name="backend_cluster",le="2500"} 4760
+envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name="backend_cluster",le="5000"} 4867
+envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name="backend_cluster",le="10000"} 4895
+envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name="backend_cluster",le="30000"} 4895
+envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name="backend_cluster",le="60000"} 4895
+envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name="backend_cluster",le="300000"} 4895
+envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name="backend_cluster",le="600000"} 4895
+envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name="backend_cluster",le="1800000"} 4895
+envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name="backend_cluster",le="3600000"} 4895
+envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name="backend_cluster",le="+Inf"} 4895
+envoy_cluster_upstream_rq_time_sum{envoy_cluster_name="backend_cluster"} 1779161.3999999999068677425384521
+envoy_cluster_upstream_rq_time_count{envoy_cluster_name="backend_cluster"} 4895
+envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name="backend_instance_1",le="0.5"} 0
+envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name="backend_instance_1",le="1"} 0
+envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name="backend_instance_1",le="5"} 3
+envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name="backend_instance_1",le="10"} 8
+envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name="backend_instance_1",le="25"} 9
+envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name="backend_instance_1",le="50"} 11
+envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name="backend_instance_1",le="100"} 11
+envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name="backend_instance_1",le="250"} 11
+envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name="backend_instance_1",le="500"} 11
+envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name="backend_instance_1",le="1000"} 11
+envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name="backend_instance_1",le="2500"} 11
+envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name="backend_instance_1",le="5000"} 11
+envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name="backend_instance_1",le="10000"} 11
+envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name="backend_instance_1",le="30000"} 11
+envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name="backend_instance_1",le="60000"} 11
+envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name="backend_instance_1",le="300000"} 11
+envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name="backend_instance_1",le="600000"} 11
+envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name="backend_instance_1",le="1800000"} 11
+envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name="backend_instance_1",le="3600000"} 11
+envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name="backend_instance_1",le="+Inf"} 11
+envoy_cluster_upstream_rq_time_sum{envoy_cluster_name="backend_instance_1"} 140.9000000000000056843418860808
+envoy_cluster_upstream_rq_time_count{envoy_cluster_name="backend_instance_1"} 11
 # TYPE envoy_http_downstream_cx_length_ms histogram
 envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="0.5"} 0
 envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="1"} 0
-envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="5"} 0
-envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="10"} 0
-envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="25"} 1
-envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="50"} 1
-envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="100"} 1
-envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="250"} 1
-envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="500"} 1
-envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="1000"} 1
-envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="2500"} 1
-envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="5000"} 1
-envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="10000"} 1
-envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="30000"} 1
-envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="60000"} 1
-envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="300000"} 1
-envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="600000"} 1
-envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="1800000"} 1
-envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="3600000"} 1
-envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="+Inf"} 1
-envoy_http_downstream_cx_length_ms_sum{envoy_http_conn_manager_prefix="admin"} 14.5
-envoy_http_downstream_cx_length_ms_count{envoy_http_conn_manager_prefix="admin"} 1
+envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="5"} 40
+envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="10"} 45
+envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="25"} 57
+envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="50"} 60
+envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="100"} 61
+envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="250"} 61
+envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="500"} 61
+envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="1000"} 61
+envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="2500"} 61
+envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="5000"} 61
+envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="10000"} 61
+envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="30000"} 61
+envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="60000"} 61
+envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="300000"} 61
+envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="600000"} 61
+envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="1800000"} 61
+envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="3600000"} 61
+envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="+Inf"} 61
+envoy_http_downstream_cx_length_ms_sum{envoy_http_conn_manager_prefix="admin"} 482.25
+envoy_http_downstream_cx_length_ms_count{envoy_http_conn_manager_prefix="admin"} 61
 envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="edge_http",le="0.5"} 0
 envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="edge_http",le="1"} 0
 envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="edge_http",le="5"} 0
-envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="edge_http",le="10"} 0
-envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="edge_http",le="25"} 0
-envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="edge_http",le="50"} 0
-envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="edge_http",le="100"} 0
-envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="edge_http",le="250"} 0
-envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="edge_http",le="500"} 0
-envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="edge_http",le="1000"} 0
-envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="edge_http",le="2500"} 0
-envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="edge_http",le="5000"} 0
-envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="edge_http",le="10000"} 0
-envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="edge_http",le="30000"} 0
-envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="edge_http",le="60000"} 0
-envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="edge_http",le="300000"} 0
-envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="edge_http",le="600000"} 0
-envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="edge_http",le="1800000"} 0
-envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="edge_http",le="3600000"} 0
-envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="edge_http",le="+Inf"} 0
-envoy_http_downstream_cx_length_ms_sum{envoy_http_conn_manager_prefix="edge_http"} 0
-envoy_http_downstream_cx_length_ms_count{envoy_http_conn_manager_prefix="edge_http"} 0
+envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="edge_http",le="10"} 8
+envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="edge_http",le="25"} 21
+envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="edge_http",le="50"} 22
+envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="edge_http",le="100"} 24
+envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="edge_http",le="250"} 28
+envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="edge_http",le="500"} 28
+envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="edge_http",le="1000"} 79
+envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="edge_http",le="2500"} 79
+envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="edge_http",le="5000"} 79
+envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="edge_http",le="10000"} 79
+envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="edge_http",le="30000"} 431
+envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="edge_http",le="60000"} 432
+envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="edge_http",le="300000"} 432
+envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="edge_http",le="600000"} 432
+envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="edge_http",le="1800000"} 432
+envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="edge_http",le="3600000"} 432
+envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="edge_http",le="+Inf"} 432
+envoy_http_downstream_cx_length_ms_sum{envoy_http_conn_manager_prefix="edge_http"} 5608366.4000000003725290298461914
+envoy_http_downstream_cx_length_ms_count{envoy_http_conn_manager_prefix="edge_http"} 432
 # TYPE envoy_http_downstream_rq_time histogram
-envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="0.5"} 0
-envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="1"} 0
-envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="5"} 0
-envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="10"} 1
-envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="25"} 1
-envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="50"} 1
-envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="100"} 1
-envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="250"} 1
-envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="500"} 1
-envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="1000"} 1
-envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="2500"} 1
-envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="5000"} 1
-envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="10000"} 1
-envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="30000"} 1
-envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="60000"} 1
-envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="300000"} 1
-envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="600000"} 1
-envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="1800000"} 1
-envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="3600000"} 1
-envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="+Inf"} 1
-envoy_http_downstream_rq_time_sum{envoy_http_conn_manager_prefix="admin"} 6.049999999999999822364316059975
-envoy_http_downstream_rq_time_count{envoy_http_conn_manager_prefix="admin"} 1
-envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="edge_http",le="0.5"} 0
-envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="edge_http",le="1"} 0
-envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="edge_http",le="5"} 0
-envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="edge_http",le="10"} 0
-envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="edge_http",le="25"} 0
-envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="edge_http",le="50"} 0
-envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="edge_http",le="100"} 0
-envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="edge_http",le="250"} 0
-envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="edge_http",le="500"} 0
-envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="edge_http",le="1000"} 0
-envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="edge_http",le="2500"} 0
-envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="edge_http",le="5000"} 0
-envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="edge_http",le="10000"} 0
-envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="edge_http",le="30000"} 0
-envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="edge_http",le="60000"} 0
-envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="edge_http",le="300000"} 0
-envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="edge_http",le="600000"} 0
-envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="edge_http",le="1800000"} 0
-envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="edge_http",le="3600000"} 0
-envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="edge_http",le="+Inf"} 0
-envoy_http_downstream_rq_time_sum{envoy_http_conn_manager_prefix="edge_http"} 0
-envoy_http_downstream_rq_time_count{envoy_http_conn_manager_prefix="edge_http"} 0
+envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="0.5"} 45
+envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="1"} 45
+envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="5"} 50
+envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="10"} 56
+envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="25"} 60
+envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="50"} 61
+envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="100"} 61
+envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="250"} 61
+envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="500"} 61
+envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="1000"} 61
+envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="2500"} 61
+envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="5000"} 61
+envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="10000"} 61
+envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="30000"} 61
+envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="60000"} 61
+envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="300000"} 61
+envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="600000"} 61
+envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="1800000"} 61
+envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="3600000"} 61
+envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="+Inf"} 61
+envoy_http_downstream_rq_time_sum{envoy_http_conn_manager_prefix="admin"} 168.0500000000000113686837721616
+envoy_http_downstream_rq_time_count{envoy_http_conn_manager_prefix="admin"} 61
+envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="edge_http",le="0.5"} 1978
+envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="edge_http",le="1"} 1978
+envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="edge_http",le="5"} 2047
+envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="edge_http",le="10"} 2634
+envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="edge_http",le="25"} 4431
+envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="edge_http",le="50"} 4545
+envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="edge_http",le="100"} 4587
+envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="edge_http",le="250"} 4669
+envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="edge_http",le="500"} 4738
+envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="edge_http",le="1000"} 6779
+envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="edge_http",le="2500"} 6779
+envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="edge_http",le="5000"} 6888
+envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="edge_http",le="10000"} 6965
+envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="edge_http",le="30000"} 6966
+envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="edge_http",le="60000"} 6966
+envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="edge_http",le="300000"} 6966
+envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="edge_http",le="600000"} 6966
+envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="edge_http",le="1800000"} 6966
+envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="edge_http",le="3600000"} 6966
+envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="edge_http",le="+Inf"} 6966
+envoy_http_downstream_rq_time_sum{envoy_http_conn_manager_prefix="edge_http"} 2053435.3000000000465661287307739
+envoy_http_downstream_rq_time_count{envoy_http_conn_manager_prefix="edge_http"} 6966
 # TYPE envoy_listener_admin_connections_accepted_per_socket_event histogram
 envoy_listener_admin_connections_accepted_per_socket_event_bucket{le="0.5"} 0
 envoy_listener_admin_connections_accepted_per_socket_event_bucket{le="1"} 0
-envoy_listener_admin_connections_accepted_per_socket_event_bucket{le="5"} 1
-envoy_listener_admin_connections_accepted_per_socket_event_bucket{le="10"} 1
-envoy_listener_admin_connections_accepted_per_socket_event_bucket{le="25"} 1
-envoy_listener_admin_connections_accepted_per_socket_event_bucket{le="50"} 1
-envoy_listener_admin_connections_accepted_per_socket_event_bucket{le="100"} 1
-envoy_listener_admin_connections_accepted_per_socket_event_bucket{le="250"} 1
-envoy_listener_admin_connections_accepted_per_socket_event_bucket{le="500"} 1
-envoy_listener_admin_connections_accepted_per_socket_event_bucket{le="1000"} 1
-envoy_listener_admin_connections_accepted_per_socket_event_bucket{le="2500"} 1
-envoy_listener_admin_connections_accepted_per_socket_event_bucket{le="5000"} 1
-envoy_listener_admin_connections_accepted_per_socket_event_bucket{le="10000"} 1
-envoy_listener_admin_connections_accepted_per_socket_event_bucket{le="30000"} 1
-envoy_listener_admin_connections_accepted_per_socket_event_bucket{le="60000"} 1
-envoy_listener_admin_connections_accepted_per_socket_event_bucket{le="300000"} 1
-envoy_listener_admin_connections_accepted_per_socket_event_bucket{le="600000"} 1
-envoy_listener_admin_connections_accepted_per_socket_event_bucket{le="1800000"} 1
-envoy_listener_admin_connections_accepted_per_socket_event_bucket{le="3600000"} 1
-envoy_listener_admin_connections_accepted_per_socket_event_bucket{le="+Inf"} 1
-envoy_listener_admin_connections_accepted_per_socket_event_sum{} 1.0500000000000000444089209850063
-envoy_listener_admin_connections_accepted_per_socket_event_count{} 1
+envoy_listener_admin_connections_accepted_per_socket_event_bucket{le="5"} 61
+envoy_listener_admin_connections_accepted_per_socket_event_bucket{le="10"} 61
+envoy_listener_admin_connections_accepted_per_socket_event_bucket{le="25"} 61
+envoy_listener_admin_connections_accepted_per_socket_event_bucket{le="50"} 61
+envoy_listener_admin_connections_accepted_per_socket_event_bucket{le="100"} 61
+envoy_listener_admin_connections_accepted_per_socket_event_bucket{le="250"} 61
+envoy_listener_admin_connections_accepted_per_socket_event_bucket{le="500"} 61
+envoy_listener_admin_connections_accepted_per_socket_event_bucket{le="1000"} 61
+envoy_listener_admin_connections_accepted_per_socket_event_bucket{le="2500"} 61
+envoy_listener_admin_connections_accepted_per_socket_event_bucket{le="5000"} 61
+envoy_listener_admin_connections_accepted_per_socket_event_bucket{le="10000"} 61
+envoy_listener_admin_connections_accepted_per_socket_event_bucket{le="30000"} 61
+envoy_listener_admin_connections_accepted_per_socket_event_bucket{le="60000"} 61
+envoy_listener_admin_connections_accepted_per_socket_event_bucket{le="300000"} 61
+envoy_listener_admin_connections_accepted_per_socket_event_bucket{le="600000"} 61
+envoy_listener_admin_connections_accepted_per_socket_event_bucket{le="1800000"} 61
+envoy_listener_admin_connections_accepted_per_socket_event_bucket{le="3600000"} 61
+envoy_listener_admin_connections_accepted_per_socket_event_bucket{le="+Inf"} 61
+envoy_listener_admin_connections_accepted_per_socket_event_sum{} 64.049999999999997157829056959599
+envoy_listener_admin_connections_accepted_per_socket_event_count{} 61
 # TYPE envoy_listener_admin_downstream_cx_length_ms histogram
 envoy_listener_admin_downstream_cx_length_ms_bucket{le="0.5"} 0
 envoy_listener_admin_downstream_cx_length_ms_bucket{le="1"} 0
-envoy_listener_admin_downstream_cx_length_ms_bucket{le="5"} 0
-envoy_listener_admin_downstream_cx_length_ms_bucket{le="10"} 0
-envoy_listener_admin_downstream_cx_length_ms_bucket{le="25"} 1
-envoy_listener_admin_downstream_cx_length_ms_bucket{le="50"} 1
-envoy_listener_admin_downstream_cx_length_ms_bucket{le="100"} 1
-envoy_listener_admin_downstream_cx_length_ms_bucket{le="250"} 1
-envoy_listener_admin_downstream_cx_length_ms_bucket{le="500"} 1
-envoy_listener_admin_downstream_cx_length_ms_bucket{le="1000"} 1
-envoy_listener_admin_downstream_cx_length_ms_bucket{le="2500"} 1
-envoy_listener_admin_downstream_cx_length_ms_bucket{le="5000"} 1
-envoy_listener_admin_downstream_cx_length_ms_bucket{le="10000"} 1
-envoy_listener_admin_downstream_cx_length_ms_bucket{le="30000"} 1
-envoy_listener_admin_downstream_cx_length_ms_bucket{le="60000"} 1
-envoy_listener_admin_downstream_cx_length_ms_bucket{le="300000"} 1
-envoy_listener_admin_downstream_cx_length_ms_bucket{le="600000"} 1
-envoy_listener_admin_downstream_cx_length_ms_bucket{le="1800000"} 1
-envoy_listener_admin_downstream_cx_length_ms_bucket{le="3600000"} 1
-envoy_listener_admin_downstream_cx_length_ms_bucket{le="+Inf"} 1
-envoy_listener_admin_downstream_cx_length_ms_sum{} 13.5
-envoy_listener_admin_downstream_cx_length_ms_count{} 1
+envoy_listener_admin_downstream_cx_length_ms_bucket{le="5"} 40
+envoy_listener_admin_downstream_cx_length_ms_bucket{le="10"} 45
+envoy_listener_admin_downstream_cx_length_ms_bucket{le="25"} 57
+envoy_listener_admin_downstream_cx_length_ms_bucket{le="50"} 60
+envoy_listener_admin_downstream_cx_length_ms_bucket{le="100"} 61
+envoy_listener_admin_downstream_cx_length_ms_bucket{le="250"} 61
+envoy_listener_admin_downstream_cx_length_ms_bucket{le="500"} 61
+envoy_listener_admin_downstream_cx_length_ms_bucket{le="1000"} 61
+envoy_listener_admin_downstream_cx_length_ms_bucket{le="2500"} 61
+envoy_listener_admin_downstream_cx_length_ms_bucket{le="5000"} 61
+envoy_listener_admin_downstream_cx_length_ms_bucket{le="10000"} 61
+envoy_listener_admin_downstream_cx_length_ms_bucket{le="30000"} 61
+envoy_listener_admin_downstream_cx_length_ms_bucket{le="60000"} 61
+envoy_listener_admin_downstream_cx_length_ms_bucket{le="300000"} 61
+envoy_listener_admin_downstream_cx_length_ms_bucket{le="600000"} 61
+envoy_listener_admin_downstream_cx_length_ms_bucket{le="1800000"} 61
+envoy_listener_admin_downstream_cx_length_ms_bucket{le="3600000"} 61
+envoy_listener_admin_downstream_cx_length_ms_bucket{le="+Inf"} 61
+envoy_listener_admin_downstream_cx_length_ms_sum{} 471.25
+envoy_listener_admin_downstream_cx_length_ms_count{} 61
 # TYPE envoy_listener_connections_accepted_per_socket_event histogram
 envoy_listener_connections_accepted_per_socket_event_bucket{envoy_listener_address="0.0.0.0_10000",le="0.5"} 0
 envoy_listener_connections_accepted_per_socket_event_bucket{envoy_listener_address="0.0.0.0_10000",le="1"} 0
-envoy_listener_connections_accepted_per_socket_event_bucket{envoy_listener_address="0.0.0.0_10000",le="5"} 0
-envoy_listener_connections_accepted_per_socket_event_bucket{envoy_listener_address="0.0.0.0_10000",le="10"} 0
-envoy_listener_connections_accepted_per_socket_event_bucket{envoy_listener_address="0.0.0.0_10000",le="25"} 0
-envoy_listener_connections_accepted_per_socket_event_bucket{envoy_listener_address="0.0.0.0_10000",le="50"} 0
-envoy_listener_connections_accepted_per_socket_event_bucket{envoy_listener_address="0.0.0.0_10000",le="100"} 0
-envoy_listener_connections_accepted_per_socket_event_bucket{envoy_listener_address="0.0.0.0_10000",le="250"} 0
-envoy_listener_connections_accepted_per_socket_event_bucket{envoy_listener_address="0.0.0.0_10000",le="500"} 0
-envoy_listener_connections_accepted_per_socket_event_bucket{envoy_listener_address="0.0.0.0_10000",le="1000"} 0
-envoy_listener_connections_accepted_per_socket_event_bucket{envoy_listener_address="0.0.0.0_10000",le="2500"} 0
-envoy_listener_connections_accepted_per_socket_event_bucket{envoy_listener_address="0.0.0.0_10000",le="5000"} 0
-envoy_listener_connections_accepted_per_socket_event_bucket{envoy_listener_address="0.0.0.0_10000",le="10000"} 0
-envoy_listener_connections_accepted_per_socket_event_bucket{envoy_listener_address="0.0.0.0_10000",le="30000"} 0
-envoy_listener_connections_accepted_per_socket_event_bucket{envoy_listener_address="0.0.0.0_10000",le="60000"} 0
-envoy_listener_connections_accepted_per_socket_event_bucket{envoy_listener_address="0.0.0.0_10000",le="300000"} 0
-envoy_listener_connections_accepted_per_socket_event_bucket{envoy_listener_address="0.0.0.0_10000",le="600000"} 0
-envoy_listener_connections_accepted_per_socket_event_bucket{envoy_listener_address="0.0.0.0_10000",le="1800000"} 0
-envoy_listener_connections_accepted_per_socket_event_bucket{envoy_listener_address="0.0.0.0_10000",le="3600000"} 0
-envoy_listener_connections_accepted_per_socket_event_bucket{envoy_listener_address="0.0.0.0_10000",le="+Inf"} 0
-envoy_listener_connections_accepted_per_socket_event_sum{envoy_listener_address="0.0.0.0_10000"} 0
-envoy_listener_connections_accepted_per_socket_event_count{envoy_listener_address="0.0.0.0_10000"} 0
+envoy_listener_connections_accepted_per_socket_event_bucket{envoy_listener_address="0.0.0.0_10000",le="5"} 160
+envoy_listener_connections_accepted_per_socket_event_bucket{envoy_listener_address="0.0.0.0_10000",le="10"} 180
+envoy_listener_connections_accepted_per_socket_event_bucket{envoy_listener_address="0.0.0.0_10000",le="25"} 185
+envoy_listener_connections_accepted_per_socket_event_bucket{envoy_listener_address="0.0.0.0_10000",le="50"} 185
+envoy_listener_connections_accepted_per_socket_event_bucket{envoy_listener_address="0.0.0.0_10000",le="100"} 185
+envoy_listener_connections_accepted_per_socket_event_bucket{envoy_listener_address="0.0.0.0_10000",le="250"} 185
+envoy_listener_connections_accepted_per_socket_event_bucket{envoy_listener_address="0.0.0.0_10000",le="500"} 185
+envoy_listener_connections_accepted_per_socket_event_bucket{envoy_listener_address="0.0.0.0_10000",le="1000"} 185
+envoy_listener_connections_accepted_per_socket_event_bucket{envoy_listener_address="0.0.0.0_10000",le="2500"} 185
+envoy_listener_connections_accepted_per_socket_event_bucket{envoy_listener_address="0.0.0.0_10000",le="5000"} 185
+envoy_listener_connections_accepted_per_socket_event_bucket{envoy_listener_address="0.0.0.0_10000",le="10000"} 185
+envoy_listener_connections_accepted_per_socket_event_bucket{envoy_listener_address="0.0.0.0_10000",le="30000"} 185
+envoy_listener_connections_accepted_per_socket_event_bucket{envoy_listener_address="0.0.0.0_10000",le="60000"} 185
+envoy_listener_connections_accepted_per_socket_event_bucket{envoy_listener_address="0.0.0.0_10000",le="300000"} 185
+envoy_listener_connections_accepted_per_socket_event_bucket{envoy_listener_address="0.0.0.0_10000",le="600000"} 185
+envoy_listener_connections_accepted_per_socket_event_bucket{envoy_listener_address="0.0.0.0_10000",le="1800000"} 185
+envoy_listener_connections_accepted_per_socket_event_bucket{envoy_listener_address="0.0.0.0_10000",le="3600000"} 185
+envoy_listener_connections_accepted_per_socket_event_bucket{envoy_listener_address="0.0.0.0_10000",le="+Inf"} 185
+envoy_listener_connections_accepted_per_socket_event_sum{envoy_listener_address="0.0.0.0_10000"} 443.5
+envoy_listener_connections_accepted_per_socket_event_count{envoy_listener_address="0.0.0.0_10000"} 185
 # TYPE envoy_listener_downstream_cx_length_ms histogram
 envoy_listener_downstream_cx_length_ms_bucket{envoy_listener_address="0.0.0.0_10000",le="0.5"} 0
 envoy_listener_downstream_cx_length_ms_bucket{envoy_listener_address="0.0.0.0_10000",le="1"} 0
 envoy_listener_downstream_cx_length_ms_bucket{envoy_listener_address="0.0.0.0_10000",le="5"} 0
-envoy_listener_downstream_cx_length_ms_bucket{envoy_listener_address="0.0.0.0_10000",le="10"} 0
-envoy_listener_downstream_cx_length_ms_bucket{envoy_listener_address="0.0.0.0_10000",le="25"} 0
-envoy_listener_downstream_cx_length_ms_bucket{envoy_listener_address="0.0.0.0_10000",le="50"} 0
-envoy_listener_downstream_cx_length_ms_bucket{envoy_listener_address="0.0.0.0_10000",le="100"} 0
-envoy_listener_downstream_cx_length_ms_bucket{envoy_listener_address="0.0.0.0_10000",le="250"} 0
-envoy_listener_downstream_cx_length_ms_bucket{envoy_listener_address="0.0.0.0_10000",le="500"} 0
-envoy_listener_downstream_cx_length_ms_bucket{envoy_listener_address="0.0.0.0_10000",le="1000"} 0
-envoy_listener_downstream_cx_length_ms_bucket{envoy_listener_address="0.0.0.0_10000",le="2500"} 0
-envoy_listener_downstream_cx_length_ms_bucket{envoy_listener_address="0.0.0.0_10000",le="5000"} 0
-envoy_listener_downstream_cx_length_ms_bucket{envoy_listener_address="0.0.0.0_10000",le="10000"} 0
-envoy_listener_downstream_cx_length_ms_bucket{envoy_listener_address="0.0.0.0_10000",le="30000"} 0
-envoy_listener_downstream_cx_length_ms_bucket{envoy_listener_address="0.0.0.0_10000",le="60000"} 0
-envoy_listener_downstream_cx_length_ms_bucket{envoy_listener_address="0.0.0.0_10000",le="300000"} 0
-envoy_listener_downstream_cx_length_ms_bucket{envoy_listener_address="0.0.0.0_10000",le="600000"} 0
-envoy_listener_downstream_cx_length_ms_bucket{envoy_listener_address="0.0.0.0_10000",le="1800000"} 0
-envoy_listener_downstream_cx_length_ms_bucket{envoy_listener_address="0.0.0.0_10000",le="3600000"} 0
-envoy_listener_downstream_cx_length_ms_bucket{envoy_listener_address="0.0.0.0_10000",le="+Inf"} 0
-envoy_listener_downstream_cx_length_ms_sum{envoy_listener_address="0.0.0.0_10000"} 0
-envoy_listener_downstream_cx_length_ms_count{envoy_listener_address="0.0.0.0_10000"} 0
+envoy_listener_downstream_cx_length_ms_bucket{envoy_listener_address="0.0.0.0_10000",le="10"} 8
+envoy_listener_downstream_cx_length_ms_bucket{envoy_listener_address="0.0.0.0_10000",le="25"} 21
+envoy_listener_downstream_cx_length_ms_bucket{envoy_listener_address="0.0.0.0_10000",le="50"} 22
+envoy_listener_downstream_cx_length_ms_bucket{envoy_listener_address="0.0.0.0_10000",le="100"} 24
+envoy_listener_downstream_cx_length_ms_bucket{envoy_listener_address="0.0.0.0_10000",le="250"} 28
+envoy_listener_downstream_cx_length_ms_bucket{envoy_listener_address="0.0.0.0_10000",le="500"} 28
+envoy_listener_downstream_cx_length_ms_bucket{envoy_listener_address="0.0.0.0_10000",le="1000"} 79
+envoy_listener_downstream_cx_length_ms_bucket{envoy_listener_address="0.0.0.0_10000",le="2500"} 79
+envoy_listener_downstream_cx_length_ms_bucket{envoy_listener_address="0.0.0.0_10000",le="5000"} 79
+envoy_listener_downstream_cx_length_ms_bucket{envoy_listener_address="0.0.0.0_10000",le="10000"} 79
+envoy_listener_downstream_cx_length_ms_bucket{envoy_listener_address="0.0.0.0_10000",le="30000"} 431
+envoy_listener_downstream_cx_length_ms_bucket{envoy_listener_address="0.0.0.0_10000",le="60000"} 432
+envoy_listener_downstream_cx_length_ms_bucket{envoy_listener_address="0.0.0.0_10000",le="300000"} 432
+envoy_listener_downstream_cx_length_ms_bucket{envoy_listener_address="0.0.0.0_10000",le="600000"} 432
+envoy_listener_downstream_cx_length_ms_bucket{envoy_listener_address="0.0.0.0_10000",le="1800000"} 432
+envoy_listener_downstream_cx_length_ms_bucket{envoy_listener_address="0.0.0.0_10000",le="3600000"} 432
+envoy_listener_downstream_cx_length_ms_bucket{envoy_listener_address="0.0.0.0_10000",le="+Inf"} 432
+envoy_listener_downstream_cx_length_ms_sum{envoy_listener_address="0.0.0.0_10000"} 5608364.4000000003725290298461914
+envoy_listener_downstream_cx_length_ms_count{envoy_listener_address="0.0.0.0_10000"} 432
 # TYPE envoy_overload_refresh_interval_delay histogram
 envoy_overload_refresh_interval_delay_bucket{le="0.5"} 0
 envoy_overload_refresh_interval_delay_bucket{le="1"} 0

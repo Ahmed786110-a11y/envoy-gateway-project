@@ -12,10 +12,10 @@
        "patch": 10
       },
       "metadata": {
-       "revision.status": "Clean",
-       "revision.sha": "f30db0a84189cf3e681687a4a2fa1788062592d0",
        "ssl.version": "BoringSSL",
-       "build.type": "RELEASE"
+       "revision.status": "Clean",
+       "build.type": "RELEASE",
+       "revision.sha": "f30db0a84189cf3e681687a4a2fa1788062592d0"
       }
      },
      "extensions": [

@@ -1,0 +1,13 @@
+# backend-2 stopped; 10 requests through the gateway, run at 2026-12-05T12:42:28Z
+x-backend-instance: instance-1
+x-backend-instance: instance-1
+x-backend-instance: instance-1
+x-backend-instance: instance-1
+x-backend-instance: instance-1
+x-backend-instance: instance-1
+x-backend-instance: instance-1
+x-backend-instance: instance-1
+x-backend-instance: instance-1
+x-backend-instance: instance-1
+## count per instance
+     10 x-backend-instance: instance-1

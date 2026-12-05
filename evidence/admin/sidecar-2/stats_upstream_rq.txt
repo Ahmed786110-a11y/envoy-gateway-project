@@ -1,22 +1,31 @@
-cluster.local_app.external.upstream_rq_200: 6
-cluster.local_app.external.upstream_rq_2xx: 6
-cluster.local_app.external.upstream_rq_503: 1
-cluster.local_app.external.upstream_rq_5xx: 1
-cluster.local_app.external.upstream_rq_completed: 7
+cluster.local_app.external.upstream_rq_200: 110
+cluster.local_app.external.upstream_rq_2xx: 110
+cluster.local_app.external.upstream_rq_503: 21
+cluster.local_app.external.upstream_rq_5xx: 21
+cluster.local_app.external.upstream_rq_completed: 131
+cluster.local_app.internal.upstream_rq_200: 1381
+cluster.local_app.internal.upstream_rq_2xx: 1381
+cluster.local_app.internal.upstream_rq_400: 1
+cluster.local_app.internal.upstream_rq_4xx: 1
+cluster.local_app.internal.upstream_rq_503: 4
+cluster.local_app.internal.upstream_rq_5xx: 4
+cluster.local_app.internal.upstream_rq_completed: 1386
 cluster.local_app.upstream_rq_0rtt: 0
-cluster.local_app.upstream_rq_200: 6
-cluster.local_app.upstream_rq_2xx: 6
-cluster.local_app.upstream_rq_503: 1
-cluster.local_app.upstream_rq_5xx: 1
+cluster.local_app.upstream_rq_200: 1491
+cluster.local_app.upstream_rq_2xx: 1491
+cluster.local_app.upstream_rq_400: 1
+cluster.local_app.upstream_rq_4xx: 1
+cluster.local_app.upstream_rq_503: 25
+cluster.local_app.upstream_rq_5xx: 25
 cluster.local_app.upstream_rq_active: 0
 cluster.local_app.upstream_rq_cancelled: 0
-cluster.local_app.upstream_rq_completed: 7
+cluster.local_app.upstream_rq_completed: 1517
 cluster.local_app.upstream_rq_maintenance_mode: 0
 cluster.local_app.upstream_rq_max_duration_reached: 0
 cluster.local_app.upstream_rq_pending_active: 0
-cluster.local_app.upstream_rq_pending_failure_eject: 0
+cluster.local_app.upstream_rq_pending_failure_eject: 10
 cluster.local_app.upstream_rq_pending_overflow: 0
-cluster.local_app.upstream_rq_pending_total: 6
+cluster.local_app.upstream_rq_pending_total: 130
 cluster.local_app.upstream_rq_per_try_idle_timeout: 0
 cluster.local_app.upstream_rq_per_try_timeout: 0
 cluster.local_app.upstream_rq_retry: 0
@@ -27,7 +36,8 @@ cluster.local_app.upstream_rq_retry_overflow: 0
 cluster.local_app.upstream_rq_retry_success: 0
 cluster.local_app.upstream_rq_rx_reset: 0
 cluster.local_app.upstream_rq_timeout: 0
-cluster.local_app.upstream_rq_total: 7
+cluster.local_app.upstream_rq_total: 1507
 cluster.local_app.upstream_rq_tx_reset: 0
-cluster.local_app.external.upstream_rq_time: P0(2,2) P25(2.025,3.00625) P50(2.05,3.0375) P75(2.075,3.06875) P90(2.09,3.0875) P95(2.095,3.09375) P99(2.099,3.09875) P99.5(2.0995,3.099375) P99.9(2.0999,3.099875) P100(2.1,3.1)
-cluster.local_app.upstream_rq_time: P0(2,2) P25(2.025,3.00625) P50(2.05,3.0375) P75(2.075,3.06875) P90(2.09,3.0875) P95(2.095,3.09375) P99(2.099,3.09875) P99.5(2.0995,3.099375) P99.9(2.0999,3.099875) P100(2.1,3.1)
+cluster.local_app.external.upstream_rq_time: P0(180,2) P25(182.5,60.166666666666664) P50(185,80) P75(187.5,109) P90(189,175) P95(189.5,232.49999999999997) P99(189.9,419) P99.5(189.95,444.5000000000001) P99.9(189.99,448.9000000000001) P100(190,450.00000000000006)
+cluster.local_app.internal.upstream_rq_time: P0(nan,2) P25(nan,9.06906779661017) P50(nan,15.575) P75(nan,504.20433996383366) P90(nan,507.9638336347197) P95(nan,509.21699819168174) P99(nan,523.2125000000001) P99.5(nan,527.5437499999999) P99.9(nan,535.3800000000001) P100(nan,540)
+cluster.local_app.upstream_rq_time: P0(180,2) P25(182.5,9.084745762711865) P50(185,17.4) P75(187.5,503.7070524412297) P90(189,507.7649186256781) P95(189.5,509.11754068716095) P99(189.9,522.525) P99.5(189.95,527.2) P99.9(189.99,535.013333333333) P100(190,540)

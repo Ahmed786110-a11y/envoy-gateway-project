@@ -1,0 +1,32 @@
+# hey -z 8s -c 250 -q 1 http://127.0.0.1:10000/api/slow?seconds=4
+# Circuit breakers: gateway max_connections 100 + max_pending_requests 50;
+# each sidecar max_connections 50 + max_pending_requests 25. Requests beyond
+# the limits are refused at once with HTTP 503 and response flag UO.
+Status code distribution:
+  [200]	224 responses
+  [429]	382 responses
+  [503]	563 responses
+  [504]	12 responses
+
+## Access-log lines during the test, by proxy / status / response flags
+    563 gateway              HTTP 503  flags UO
+    382 gateway              HTTP 429  flags RL
+    224 gateway              HTTP 200  flags -
+    119 sidecar instance-2   HTTP 200  flags -
+    105 sidecar instance-1   HTTP 200  flags -
+     22 sidecar instance-1   HTTP 0    flags DC
+      9 gateway              HTTP 504  flags UO,UT
+      3 gateway              HTTP 504  flags UT
+      1 sidecar instance-2   HTTP 0    flags DC
+## One overflowed request (flag UO), from whichever proxy refused it
+{"start_time":"2026-12-05T12:41:57.140Z","upstream_cluster":"backend_cluster","request_id":"1985014a-457f-40c0-9558-ce6b725a12ba","response_code":503,"protocol":"HTTP/1.1","attempts":2,"response_flags":"UO","duration_ms":5015,"upstream_host":null,"method":"GET","backend_instance":null,"proxy":"gateway","upstream_service_time_ms":null,"path":"/api/slow?seconds=4"}
+## Circuit-breaker counters
+# gateway:
+cluster.backend_cluster.upstream_cx_overflow: 289
+cluster.backend_cluster.upstream_rq_pending_overflow: 563
+# sidecar admin :9902
+cluster.local_app.upstream_cx_overflow: 46
+cluster.local_app.upstream_rq_pending_overflow: 0
+# sidecar admin :9903
+cluster.local_app.upstream_cx_overflow: 0
+cluster.local_app.upstream_rq_pending_overflow: 0

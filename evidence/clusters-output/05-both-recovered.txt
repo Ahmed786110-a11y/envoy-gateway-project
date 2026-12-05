@@ -1,0 +1,27 @@
+# Both apps started again: endpoints healthy
+# run at: 2026-12-05T12:43:10Z
+
+backend_instance_2::172.18.0.7:15002::cx_active::0
+backend_instance_2::172.18.0.7:15002::rq_active::0
+backend_instance_2::172.18.0.7:15002::rq_error::0
+backend_instance_2::172.18.0.7:15002::rq_success::0
+backend_instance_2::172.18.0.7:15002::rq_total::0
+backend_instance_2::172.18.0.7:15002::health_flags::healthy
+backend_instance_1::172.18.0.3:15001::cx_active::1
+backend_instance_1::172.18.0.3:15001::rq_active::0
+backend_instance_1::172.18.0.3:15001::rq_error::0
+backend_instance_1::172.18.0.3:15001::rq_success::11
+backend_instance_1::172.18.0.3:15001::rq_total::11
+backend_instance_1::172.18.0.3:15001::health_flags::healthy
+backend_cluster::172.18.0.3:15001::cx_active::0
+backend_cluster::172.18.0.3:15001::rq_active::0
+backend_cluster::172.18.0.3:15001::rq_error::74
+backend_cluster::172.18.0.3:15001::rq_success::3506
+backend_cluster::172.18.0.3:15001::rq_total::3579
+backend_cluster::172.18.0.3:15001::health_flags::healthy
+backend_cluster::172.18.0.7:15002::cx_active::0
+backend_cluster::172.18.0.7:15002::rq_active::0
+backend_cluster::172.18.0.7:15002::rq_error::166
+backend_cluster::172.18.0.7:15002::rq_success::1651
+backend_cluster::172.18.0.7:15002::rq_total::1814
+backend_cluster::172.18.0.7:15002::health_flags::healthy

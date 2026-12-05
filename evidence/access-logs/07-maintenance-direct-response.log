@@ -1,0 +1,20 @@
+# Bonus: maintenance page served by Envoy (direct_response), no backend
+# command:  curl http://127.0.0.1:10000/maintenance
+# run at:   2026-12-05T12:41:37Z
+# client:   HTTP 503 after 0.038256s
+
+## Response headers
+HTTP/1.1 503 Service Unavailable
+content-type: application/json
+content-length: 106
+date: Sat, 05 Dec 2026 12:41:37 GMT
+server: envoy
+x-request-id: 4dd748e2-3f92-419e-a483-b5d369384bb8
+
+## Response body (first 600 bytes)
+{"status":"maintenance","detail":"The Data API is down for planned maintenance. Please try again later."}
+
+
+## Access-log lines carrying x-request-id: 4dd748e2-3f92-419e-a483-b5d369384bb8
+## ("proxy":"gateway" = the edge gateway; "proxy":"sidecar" = a sidecar, named by "sidecar")
+{"backend_instance":null,"start_time":"2026-12-05T12:41:37.259Z","duration_ms":6,"upstream_cluster":null,"attempts":0,"protocol":"HTTP/1.1","upstream_host":null,"response_code":503,"proxy":"gateway","response_flags":"-","method":"GET","path":"/maintenance","upstream_service_time_ms":null,"request_id":"4dd748e2-3f92-419e-a483-b5d369384bb8"}

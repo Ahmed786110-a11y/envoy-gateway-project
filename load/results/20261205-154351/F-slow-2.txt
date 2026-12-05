@@ -1,0 +1,58 @@
+# F-slow-2  Gateway, 2 instances, 0.5 s endpoint
+# run at: 2026-12-05T12:45:06Z
+# command: hey -z 15s -c 40 -q 2 -t 20 http://gateway:10000/api/slow?seconds=0.5
+
+ Container envoy-gateway-project-loadgen-run-11453522f0d0 Creating 
+ Container envoy-gateway-project-loadgen-run-11453522f0d0 Created 
+
+Summary:
+  Total:	15.4615 secs
+  Slowest:	1.1518 secs
+  Fastest:	0.5014 secs
+  Average:	0.5267 secs
+  Requests/sec:	72.6965
+  
+  Total data:	50580 bytes
+  Size/request:	45 bytes
+
+Response time histogram:
+  0.501 [1]	|
+  0.566 [1054]	|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  0.631 [29]	|■
+  0.697 [6]	|
+  0.762 [0]	|
+  0.827 [3]	|
+  0.892 [6]	|
+  0.957 [2]	|
+  1.022 [0]	|
+  1.087 [3]	|
+  1.152 [20]	|■
+
+
+Latency distribution:
+  10% in 0.5034 secs
+  25% in 0.5040 secs
+  50% in 0.5048 secs
+  75% in 0.5071 secs
+  90% in 0.5405 secs
+  95% in 0.5765 secs
+  99% in 1.1481 secs
+
+Details (average, fastest, slowest):
+  DNS+dialup:	0.0005 secs, 0.5014 secs, 1.1518 secs
+  DNS-lookup:	0.0004 secs, 0.0000 secs, 0.0163 secs
+  req write:	0.0002 secs, 0.0000 secs, 0.0336 secs
+  resp wait:	0.5250 secs, 0.5013 secs, 1.1291 secs
+  resp read:	0.0009 secs, 0.0000 secs, 0.0187 secs
+
+Status code distribution:
+  [200]	1124 responses
+
+
+
+
+## Access-log lines during this scenario, by proxy / status / Envoy response flags
+## (shows WHICH proxy answered any non-200, and why)
+   1124 gateway              HTTP 200  flags -
+    563 sidecar instance-2   HTTP 200  flags -
+    561 sidecar instance-1   HTTP 200  flags -

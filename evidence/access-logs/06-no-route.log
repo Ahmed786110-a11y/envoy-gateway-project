@@ -1,0 +1,18 @@
+# Path with no route: 404 from the gateway itself (flag NR)
+# command:  curl http://127.0.0.1:10000/not-an-api-path
+# run at:   2026-12-05T12:41:33Z
+# client:   HTTP 404 after 0.029387s
+
+## Response headers
+HTTP/1.1 404 Not Found
+date: Sat, 05 Dec 2026 12:41:33 GMT
+server: envoy
+x-request-id: 478b22fd-d4f5-4913-9632-ee1f064680f3
+content-length: 0
+
+## Response body (first 600 bytes)
+
+
+## Access-log lines carrying x-request-id: 478b22fd-d4f5-4913-9632-ee1f064680f3
+## ("proxy":"gateway" = the edge gateway; "proxy":"sidecar" = a sidecar, named by "sidecar")
+{"upstream_service_time_ms":null,"start_time":"2026-12-05T12:41:33.529Z","duration_ms":6,"attempts":0,"upstream_cluster":null,"path":"/not-an-api-path","request_id":"478b22fd-d4f5-4913-9632-ee1f064680f3","protocol":"HTTP/1.1","upstream_host":null,"method":"GET","proxy":"gateway","response_flags":"NR","backend_instance":null,"response_code":404}
