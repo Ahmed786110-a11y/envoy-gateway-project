@@ -1,8 +1,8 @@
 # Envoy API gateway and sidecar project
 #
 #   client --> gateway :10000 --> pod-1 [ sidecar-1 :15001 --> backend-1 127.0.0.1:8000 ]
-#                                                                  |--> Spark (spark-master)
-#                                                                  '--> PostgreSQL (etl-postgres)
+#                             \-> pod-2 [ sidecar-2 :15002 --> backend-2 127.0.0.1:8001 ]
+#   both backends --> Spark (spark-master) and PostgreSQL (etl-postgres)
 #
 # Joins the network of the Project 2 stack (spark-etl-project) so the backend
 # can reach the existing Spark cluster and PostgreSQL. Start that stack first:
@@ -13,6 +13,18 @@ x-envoy: &envoy
   image: envoyproxy/envoy:v1.31-latest
   restart: unless-stopped
 
+x-pod: &pod
+  image: busybox:1.36
+  command: ["sh", "-c", "trap 'exit 0' TERM INT; sleep 2147483647 & wait"]
+  networks: [data-net]
+  restart: unless-stopped
+
+x-backend: &backend
+  build: ./service
+  image: data-api:1.0
+  env_file: .env
+  restart: unless-stopped
+
 services:
   # ---------------------------------------------------------------------------
   # Pod 1: a tiny container that only owns a network namespace, like a
@@ -20,25 +32,19 @@ services:
   # 127.0.0.1 - and only the ports published here are reachable from outside.
   # ---------------------------------------------------------------------------
   pod-1:
-    image: busybox:1.36
+    <<: *pod
     hostname: pod-1
-    command: ["sh", "-c", "trap 'exit 0' TERM INT; sleep 2147483647 & wait"]
-    networks: [data-net]
     ports:
       - "15001:15001"              # sidecar-1 inbound listener (the pod's only way in)
       - "127.0.0.1:9902:9902"      # sidecar-1 admin - host loopback only (no auth)
-    restart: unless-stopped
 
   backend-1:
-    build: ./service
-    image: data-api:1.0
+    <<: *backend
     network_mode: "service:pod-1"  # share pod-1's network namespace
-    env_file: .env
     environment:
       BACKEND_INSTANCE: instance-1
       PORT: "8000"                 # bound to 127.0.0.1:8000 inside the pod (see Dockerfile)
     depends_on: [pod-1]
-    restart: unless-stopped
 
   sidecar-1:
     <<: *envoy
@@ -47,6 +53,34 @@ services:
       - ./envoy/sidecar-1.yaml:/etc/envoy/sidecar.yaml:ro
     command: ["-c", "/etc/envoy/sidecar.yaml", "--log-level", "warn"]
     depends_on: [pod-1]
+
+  # ---------------------------------------------------------------------------
+  # Pod 2: the same application image, configured only by environment
+  # variables, with its own sidecar (sidecar-2.yaml differs from sidecar-1.yaml
+  # only in its ports and names).
+  # ---------------------------------------------------------------------------
+  pod-2:
+    <<: *pod
+    hostname: pod-2
+    ports:
+      - "15002:15002"              # sidecar-2 inbound listener
+      - "127.0.0.1:9903:9903"      # sidecar-2 admin - host loopback only
+
+  backend-2:
+    <<: *backend
+    network_mode: "service:pod-2"
+    environment:
+      BACKEND_INSTANCE: instance-2
+      PORT: "8001"                 # bound to 127.0.0.1:8001 inside pod-2
+    depends_on: [pod-2]
+
+  sidecar-2:
+    <<: *envoy
+    network_mode: "service:pod-2"
+    volumes:
+      - ./envoy/sidecar-2.yaml:/etc/envoy/sidecar.yaml:ro
+    command: ["-c", "/etc/envoy/sidecar.yaml", "--log-level", "warn"]
+    depends_on: [pod-2]
 
   # ---------------------------------------------------------------------------
   # Edge gateway: the only port clients use
@@ -60,7 +94,7 @@ services:
     ports:
       - "10000:10000"              # client-facing listener
       - "127.0.0.1:9901:9901"      # gateway admin - host loopback only (no auth)
-    depends_on: [sidecar-1]
+    depends_on: [sidecar-1, sidecar-2]
 
 networks:
   data-net:
