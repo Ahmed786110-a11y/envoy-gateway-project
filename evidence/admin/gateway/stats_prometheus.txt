@@ -15,19 +15,19 @@ envoy_cluster_bind_errors{envoy_cluster_name="backend_cluster"} 0
 envoy_cluster_bind_errors{envoy_cluster_name="backend_instance_1"} 0
 envoy_cluster_bind_errors{envoy_cluster_name="backend_instance_2"} 0
 # TYPE envoy_cluster_default_total_match_count counter
-envoy_cluster_default_total_match_count{envoy_cluster_name="backend_cluster"} 248
-envoy_cluster_default_total_match_count{envoy_cluster_name="backend_instance_1"} 124
-envoy_cluster_default_total_match_count{envoy_cluster_name="backend_instance_2"} 124
+envoy_cluster_default_total_match_count{envoy_cluster_name="backend_cluster"} 12
+envoy_cluster_default_total_match_count{envoy_cluster_name="backend_instance_1"} 6
+envoy_cluster_default_total_match_count{envoy_cluster_name="backend_instance_2"} 6
 # TYPE envoy_cluster_health_check_attempt counter
-envoy_cluster_health_check_attempt{envoy_cluster_name="backend_cluster"} 244
+envoy_cluster_health_check_attempt{envoy_cluster_name="backend_cluster"} 12
 # TYPE envoy_cluster_health_check_failure counter
-envoy_cluster_health_check_failure{envoy_cluster_name="backend_cluster"} 14
+envoy_cluster_health_check_failure{envoy_cluster_name="backend_cluster"} 2
 # TYPE envoy_cluster_health_check_network_failure counter
-envoy_cluster_health_check_network_failure{envoy_cluster_name="backend_cluster"} 2
+envoy_cluster_health_check_network_failure{envoy_cluster_name="backend_cluster"} 0
 # TYPE envoy_cluster_health_check_passive_failure counter
 envoy_cluster_health_check_passive_failure{envoy_cluster_name="backend_cluster"} 0
 # TYPE envoy_cluster_health_check_success counter
-envoy_cluster_health_check_success{envoy_cluster_name="backend_cluster"} 230
+envoy_cluster_health_check_success{envoy_cluster_name="backend_cluster"} 10
 # TYPE envoy_cluster_health_check_verify_cluster counter
 envoy_cluster_health_check_verify_cluster{envoy_cluster_name="backend_cluster"} 0
 # TYPE envoy_cluster_http1_dropped_headers_with_underscores counter
@@ -107,9 +107,9 @@ envoy_cluster_retry_or_shadow_abandoned{envoy_cluster_name="backend_cluster"} 0
 envoy_cluster_retry_or_shadow_abandoned{envoy_cluster_name="backend_instance_1"} 0
 envoy_cluster_retry_or_shadow_abandoned{envoy_cluster_name="backend_instance_2"} 0
 # TYPE envoy_cluster_update_attempt counter
-envoy_cluster_update_attempt{envoy_cluster_name="backend_cluster"} 248
-envoy_cluster_update_attempt{envoy_cluster_name="backend_instance_1"} 124
-envoy_cluster_update_attempt{envoy_cluster_name="backend_instance_2"} 124
+envoy_cluster_update_attempt{envoy_cluster_name="backend_cluster"} 12
+envoy_cluster_update_attempt{envoy_cluster_name="backend_instance_1"} 6
+envoy_cluster_update_attempt{envoy_cluster_name="backend_instance_2"} 6
 # TYPE envoy_cluster_update_empty counter
 envoy_cluster_update_empty{envoy_cluster_name="backend_cluster"} 0
 envoy_cluster_update_empty{envoy_cluster_name="backend_instance_1"} 0
@@ -119,13 +119,13 @@ envoy_cluster_update_failure{envoy_cluster_name="backend_cluster"} 0
 envoy_cluster_update_failure{envoy_cluster_name="backend_instance_1"} 0
 envoy_cluster_update_failure{envoy_cluster_name="backend_instance_2"} 0
 # TYPE envoy_cluster_update_no_rebuild counter
-envoy_cluster_update_no_rebuild{envoy_cluster_name="backend_cluster"} 246
-envoy_cluster_update_no_rebuild{envoy_cluster_name="backend_instance_1"} 123
-envoy_cluster_update_no_rebuild{envoy_cluster_name="backend_instance_2"} 123
+envoy_cluster_update_no_rebuild{envoy_cluster_name="backend_cluster"} 10
+envoy_cluster_update_no_rebuild{envoy_cluster_name="backend_instance_1"} 5
+envoy_cluster_update_no_rebuild{envoy_cluster_name="backend_instance_2"} 5
 # TYPE envoy_cluster_update_success counter
-envoy_cluster_update_success{envoy_cluster_name="backend_cluster"} 248
-envoy_cluster_update_success{envoy_cluster_name="backend_instance_1"} 124
-envoy_cluster_update_success{envoy_cluster_name="backend_instance_2"} 124
+envoy_cluster_update_success{envoy_cluster_name="backend_cluster"} 12
+envoy_cluster_update_success{envoy_cluster_name="backend_instance_1"} 6
+envoy_cluster_update_success{envoy_cluster_name="backend_instance_2"} 6
 # TYPE envoy_cluster_upstream_cx_close_notify counter
 envoy_cluster_upstream_cx_close_notify{envoy_cluster_name="backend_cluster"} 0
 envoy_cluster_upstream_cx_close_notify{envoy_cluster_name="backend_instance_1"} 0
@@ -337,25 +337,25 @@ envoy_cluster_manager_cluster_modified{} 0
 # TYPE envoy_cluster_manager_cluster_removed counter
 envoy_cluster_manager_cluster_removed{} 0
 # TYPE envoy_cluster_manager_cluster_updated counter
-envoy_cluster_manager_cluster_updated{} 23
+envoy_cluster_manager_cluster_updated{} 5
 # TYPE envoy_cluster_manager_cluster_updated_via_merge counter
 envoy_cluster_manager_cluster_updated_via_merge{} 0
 # TYPE envoy_cluster_manager_update_merge_cancelled counter
 envoy_cluster_manager_update_merge_cancelled{} 0
 # TYPE envoy_cluster_manager_update_out_of_merge_window counter
-envoy_cluster_manager_update_out_of_merge_window{} 23
+envoy_cluster_manager_update_out_of_merge_window{} 5
 # TYPE envoy_dns_cares_get_addr_failure counter
 envoy_dns_cares_get_addr_failure{} 0
 # TYPE envoy_dns_cares_not_found counter
-envoy_dns_cares_not_found{} 496
+envoy_dns_cares_not_found{} 24
 # TYPE envoy_dns_cares_resolve_total counter
-envoy_dns_cares_resolve_total{} 992
+envoy_dns_cares_resolve_total{} 48
 # TYPE envoy_dns_cares_timeouts counter
 envoy_dns_cares_timeouts{} 0
 # TYPE envoy_envoy_overload_actions_reset_high_memory_stream_count counter
 envoy_envoy_overload_actions_reset_high_memory_stream_count{} 0
 # TYPE envoy_filesystem_flushed_by_timer counter
-envoy_filesystem_flushed_by_timer{} 1227
+envoy_filesystem_flushed_by_timer{} 55
 # TYPE envoy_filesystem_reopen_failed counter
 envoy_filesystem_reopen_failed{} 0
 # TYPE envoy_filesystem_write_buffered counter
@@ -368,7 +368,7 @@ envoy_filesystem_write_failed{} 0
 envoy_http_downstream_cx_delayed_close_timeout{envoy_http_conn_manager_prefix="admin"} 0
 envoy_http_downstream_cx_delayed_close_timeout{envoy_http_conn_manager_prefix="edge_http"} 0
 # TYPE envoy_http_downstream_cx_destroy counter
-envoy_http_downstream_cx_destroy{envoy_http_conn_manager_prefix="admin"} 6
+envoy_http_downstream_cx_destroy{envoy_http_conn_manager_prefix="admin"} 7
 envoy_http_downstream_cx_destroy{envoy_http_conn_manager_prefix="edge_http"} 0
 # TYPE envoy_http_downstream_cx_destroy_active_rq counter
 envoy_http_downstream_cx_destroy_active_rq{envoy_http_conn_manager_prefix="admin"} 0
@@ -380,7 +380,7 @@ envoy_http_downstream_cx_destroy_local{envoy_http_conn_manager_prefix="edge_http
 envoy_http_downstream_cx_destroy_local_active_rq{envoy_http_conn_manager_prefix="admin"} 0
 envoy_http_downstream_cx_destroy_local_active_rq{envoy_http_conn_manager_prefix="edge_http"} 0
 # TYPE envoy_http_downstream_cx_destroy_remote counter
-envoy_http_downstream_cx_destroy_remote{envoy_http_conn_manager_prefix="admin"} 6
+envoy_http_downstream_cx_destroy_remote{envoy_http_conn_manager_prefix="admin"} 7
 envoy_http_downstream_cx_destroy_remote{envoy_http_conn_manager_prefix="edge_http"} 0
 # TYPE envoy_http_downstream_cx_destroy_remote_active_rq counter
 envoy_http_downstream_cx_destroy_remote_active_rq{envoy_http_conn_manager_prefix="admin"} 0
@@ -389,7 +389,7 @@ envoy_http_downstream_cx_destroy_remote_active_rq{envoy_http_conn_manager_prefix
 envoy_http_downstream_cx_drain_close{envoy_http_conn_manager_prefix="admin"} 0
 envoy_http_downstream_cx_drain_close{envoy_http_conn_manager_prefix="edge_http"} 0
 # TYPE envoy_http_downstream_cx_http1_total counter
-envoy_http_downstream_cx_http1_total{envoy_http_conn_manager_prefix="admin"} 7
+envoy_http_downstream_cx_http1_total{envoy_http_conn_manager_prefix="admin"} 8
 envoy_http_downstream_cx_http1_total{envoy_http_conn_manager_prefix="edge_http"} 0
 # TYPE envoy_http_downstream_cx_http2_total counter
 envoy_http_downstream_cx_http2_total{envoy_http_conn_manager_prefix="admin"} 0
@@ -413,16 +413,16 @@ envoy_http_downstream_cx_overload_disable_keepalive{envoy_http_conn_manager_pref
 envoy_http_downstream_cx_protocol_error{envoy_http_conn_manager_prefix="admin"} 0
 envoy_http_downstream_cx_protocol_error{envoy_http_conn_manager_prefix="edge_http"} 0
 # TYPE envoy_http_downstream_cx_rx_bytes_total counter
-envoy_http_downstream_cx_rx_bytes_total{envoy_http_conn_manager_prefix="admin"} 633
+envoy_http_downstream_cx_rx_bytes_total{envoy_http_conn_manager_prefix="admin"} 719
 envoy_http_downstream_cx_rx_bytes_total{envoy_http_conn_manager_prefix="edge_http"} 0
 # TYPE envoy_http_downstream_cx_ssl_total counter
 envoy_http_downstream_cx_ssl_total{envoy_http_conn_manager_prefix="admin"} 0
 envoy_http_downstream_cx_ssl_total{envoy_http_conn_manager_prefix="edge_http"} 0
 # TYPE envoy_http_downstream_cx_total counter
-envoy_http_downstream_cx_total{envoy_http_conn_manager_prefix="admin"} 7
+envoy_http_downstream_cx_total{envoy_http_conn_manager_prefix="admin"} 8
 envoy_http_downstream_cx_total{envoy_http_conn_manager_prefix="edge_http"} 0
 # TYPE envoy_http_downstream_cx_tx_bytes_total counter
-envoy_http_downstream_cx_tx_bytes_total{envoy_http_conn_manager_prefix="admin"} 194075
+envoy_http_downstream_cx_tx_bytes_total{envoy_http_conn_manager_prefix="admin"} 199598
 envoy_http_downstream_cx_tx_bytes_total{envoy_http_conn_manager_prefix="edge_http"} 0
 # TYPE envoy_http_downstream_cx_upgrades_total counter
 envoy_http_downstream_cx_upgrades_total{envoy_http_conn_manager_prefix="admin"} 0
@@ -434,7 +434,7 @@ envoy_http_downstream_flow_control_paused_reading_total{envoy_http_conn_manager_
 envoy_http_downstream_flow_control_resumed_reading_total{envoy_http_conn_manager_prefix="admin"} 0
 envoy_http_downstream_flow_control_resumed_reading_total{envoy_http_conn_manager_prefix="edge_http"} 0
 # TYPE envoy_http_downstream_rq_completed counter
-envoy_http_downstream_rq_completed{envoy_http_conn_manager_prefix="admin"} 6
+envoy_http_downstream_rq_completed{envoy_http_conn_manager_prefix="admin"} 7
 envoy_http_downstream_rq_completed{envoy_http_conn_manager_prefix="edge_http"} 0
 # TYPE envoy_http_downstream_rq_failed_path_normalization counter
 envoy_http_downstream_rq_failed_path_normalization{envoy_http_conn_manager_prefix="admin"} 0
@@ -443,7 +443,7 @@ envoy_http_downstream_rq_failed_path_normalization{envoy_http_conn_manager_prefi
 envoy_http_downstream_rq_header_timeout{envoy_http_conn_manager_prefix="admin"} 0
 envoy_http_downstream_rq_header_timeout{envoy_http_conn_manager_prefix="edge_http"} 0
 # TYPE envoy_http_downstream_rq_http1_total counter
-envoy_http_downstream_rq_http1_total{envoy_http_conn_manager_prefix="admin"} 7
+envoy_http_downstream_rq_http1_total{envoy_http_conn_manager_prefix="admin"} 8
 envoy_http_downstream_rq_http1_total{envoy_http_conn_manager_prefix="edge_http"} 0
 # TYPE envoy_http_downstream_rq_http2_total counter
 envoy_http_downstream_rq_http2_total{envoy_http_conn_manager_prefix="admin"} 0
@@ -485,7 +485,7 @@ envoy_http_downstream_rq_too_large{envoy_http_conn_manager_prefix="edge_http"} 0
 envoy_http_downstream_rq_too_many_premature_resets{envoy_http_conn_manager_prefix="admin"} 0
 envoy_http_downstream_rq_too_many_premature_resets{envoy_http_conn_manager_prefix="edge_http"} 0
 # TYPE envoy_http_downstream_rq_total counter
-envoy_http_downstream_rq_total{envoy_http_conn_manager_prefix="admin"} 7
+envoy_http_downstream_rq_total{envoy_http_conn_manager_prefix="admin"} 8
 envoy_http_downstream_rq_total{envoy_http_conn_manager_prefix="edge_http"} 0
 # TYPE envoy_http_downstream_rq_tx_reset counter
 envoy_http_downstream_rq_tx_reset{envoy_http_conn_manager_prefix="admin"} 0
@@ -495,7 +495,7 @@ envoy_http_downstream_rq_ws_on_non_ws_route{envoy_http_conn_manager_prefix="admi
 envoy_http_downstream_rq_ws_on_non_ws_route{envoy_http_conn_manager_prefix="edge_http"} 0
 # TYPE envoy_http_downstream_rq_xx counter
 envoy_http_downstream_rq_xx{envoy_response_code_class="1",envoy_http_conn_manager_prefix="admin"} 0
-envoy_http_downstream_rq_xx{envoy_response_code_class="2",envoy_http_conn_manager_prefix="admin"} 6
+envoy_http_downstream_rq_xx{envoy_response_code_class="2",envoy_http_conn_manager_prefix="admin"} 7
 envoy_http_downstream_rq_xx{envoy_response_code_class="3",envoy_http_conn_manager_prefix="admin"} 0
 envoy_http_downstream_rq_xx{envoy_response_code_class="4",envoy_http_conn_manager_prefix="admin"} 0
 envoy_http_downstream_rq_xx{envoy_response_code_class="5",envoy_http_conn_manager_prefix="admin"} 0
@@ -570,13 +570,13 @@ envoy_http_local_rate_limit_ok{envoy_local_http_ratelimit_prefix="edge_rate_limi
 # TYPE envoy_http_local_rate_limit_rate_limited counter
 envoy_http_local_rate_limit_rate_limited{envoy_local_http_ratelimit_prefix="edge_rate_limiter"} 0
 # TYPE envoy_listener_admin_downstream_cx_destroy counter
-envoy_listener_admin_downstream_cx_destroy{} 6
+envoy_listener_admin_downstream_cx_destroy{} 7
 # TYPE envoy_listener_admin_downstream_cx_overflow counter
 envoy_listener_admin_downstream_cx_overflow{} 0
 # TYPE envoy_listener_admin_downstream_cx_overload_reject counter
 envoy_listener_admin_downstream_cx_overload_reject{} 0
 # TYPE envoy_listener_admin_downstream_cx_total counter
-envoy_listener_admin_downstream_cx_total{} 7
+envoy_listener_admin_downstream_cx_total{} 8
 # TYPE envoy_listener_admin_downstream_cx_transport_socket_connect_timeout counter
 envoy_listener_admin_downstream_cx_transport_socket_connect_timeout{} 0
 # TYPE envoy_listener_admin_downstream_global_cx_overflow counter
@@ -588,15 +588,15 @@ envoy_listener_admin_downstream_listener_filter_remote_close{} 0
 # TYPE envoy_listener_admin_downstream_pre_cx_timeout counter
 envoy_listener_admin_downstream_pre_cx_timeout{} 0
 # TYPE envoy_listener_admin_http_downstream_rq_completed counter
-envoy_listener_admin_http_downstream_rq_completed{envoy_http_conn_manager_prefix="admin"} 6
+envoy_listener_admin_http_downstream_rq_completed{envoy_http_conn_manager_prefix="admin"} 7
 # TYPE envoy_listener_admin_http_downstream_rq_xx counter
 envoy_listener_admin_http_downstream_rq_xx{envoy_response_code_class="1",envoy_http_conn_manager_prefix="admin"} 0
-envoy_listener_admin_http_downstream_rq_xx{envoy_response_code_class="2",envoy_http_conn_manager_prefix="admin"} 6
+envoy_listener_admin_http_downstream_rq_xx{envoy_response_code_class="2",envoy_http_conn_manager_prefix="admin"} 7
 envoy_listener_admin_http_downstream_rq_xx{envoy_response_code_class="3",envoy_http_conn_manager_prefix="admin"} 0
 envoy_listener_admin_http_downstream_rq_xx{envoy_response_code_class="4",envoy_http_conn_manager_prefix="admin"} 0
 envoy_listener_admin_http_downstream_rq_xx{envoy_response_code_class="5",envoy_http_conn_manager_prefix="admin"} 0
 # TYPE envoy_listener_admin_main_thread_downstream_cx_total counter
-envoy_listener_admin_main_thread_downstream_cx_total{} 7
+envoy_listener_admin_main_thread_downstream_cx_total{} 8
 # TYPE envoy_listener_admin_no_filter_chain_match counter
 envoy_listener_admin_no_filter_chain_match{} 0
 # TYPE envoy_listener_downstream_cx_destroy counter
@@ -659,9 +659,9 @@ envoy_listener_manager_listener_removed{} 0
 # TYPE envoy_listener_manager_listener_stopped counter
 envoy_listener_manager_listener_stopped{} 0
 # TYPE envoy_main_thread_watchdog_mega_miss counter
-envoy_main_thread_watchdog_mega_miss{} 1
+envoy_main_thread_watchdog_mega_miss{} 0
 # TYPE envoy_main_thread_watchdog_miss counter
-envoy_main_thread_watchdog_miss{} 4
+envoy_main_thread_watchdog_miss{} 0
 # TYPE envoy_runtime_deprecated_feature_use counter
 envoy_runtime_deprecated_feature_use{} 0
 # TYPE envoy_runtime_load_error counter
@@ -681,9 +681,9 @@ envoy_server_dynamic_unknown_fields{} 0
 # TYPE envoy_server_envoy_bug_failures counter
 envoy_server_envoy_bug_failures{} 0
 # TYPE envoy_server_main_thread_watchdog_mega_miss counter
-envoy_server_main_thread_watchdog_mega_miss{} 1
+envoy_server_main_thread_watchdog_mega_miss{} 0
 # TYPE envoy_server_main_thread_watchdog_miss counter
-envoy_server_main_thread_watchdog_miss{} 4
+envoy_server_main_thread_watchdog_miss{} 0
 # TYPE envoy_server_static_unknown_fields counter
 envoy_server_static_unknown_fields{} 0
 # TYPE envoy_server_wip_protos counter
@@ -702,24 +702,24 @@ envoy_server_worker_watchdog_mega_miss{envoy_worker_id="7"} 0
 envoy_server_worker_watchdog_mega_miss{envoy_worker_id="8"} 0
 envoy_server_worker_watchdog_mega_miss{envoy_worker_id="9"} 0
 # TYPE envoy_server_worker_watchdog_miss counter
-envoy_server_worker_watchdog_miss{envoy_worker_id="0"} 2
-envoy_server_worker_watchdog_miss{envoy_worker_id="1"} 2
-envoy_server_worker_watchdog_miss{envoy_worker_id="10"} 1
-envoy_server_worker_watchdog_miss{envoy_worker_id="11"} 1
+envoy_server_worker_watchdog_miss{envoy_worker_id="0"} 0
+envoy_server_worker_watchdog_miss{envoy_worker_id="1"} 0
+envoy_server_worker_watchdog_miss{envoy_worker_id="10"} 0
+envoy_server_worker_watchdog_miss{envoy_worker_id="11"} 0
 envoy_server_worker_watchdog_miss{envoy_worker_id="2"} 0
-envoy_server_worker_watchdog_miss{envoy_worker_id="3"} 1
+envoy_server_worker_watchdog_miss{envoy_worker_id="3"} 0
 envoy_server_worker_watchdog_miss{envoy_worker_id="4"} 0
-envoy_server_worker_watchdog_miss{envoy_worker_id="5"} 1
-envoy_server_worker_watchdog_miss{envoy_worker_id="6"} 2
-envoy_server_worker_watchdog_miss{envoy_worker_id="7"} 1
-envoy_server_worker_watchdog_miss{envoy_worker_id="8"} 1
-envoy_server_worker_watchdog_miss{envoy_worker_id="9"} 2
+envoy_server_worker_watchdog_miss{envoy_worker_id="5"} 0
+envoy_server_worker_watchdog_miss{envoy_worker_id="6"} 0
+envoy_server_worker_watchdog_miss{envoy_worker_id="7"} 0
+envoy_server_worker_watchdog_miss{envoy_worker_id="8"} 0
+envoy_server_worker_watchdog_miss{envoy_worker_id="9"} 0
 # TYPE envoy_tcmalloc_released_by_timer counter
 envoy_tcmalloc_released_by_timer{} 0
 # TYPE envoy_workers_watchdog_mega_miss counter
 envoy_workers_watchdog_mega_miss{} 0
 # TYPE envoy_workers_watchdog_miss counter
-envoy_workers_watchdog_miss{} 14
+envoy_workers_watchdog_miss{} 0
 # TYPE envoy_cluster_circuit_breakers_default_cx_open gauge
 envoy_cluster_circuit_breakers_default_cx_open{envoy_cluster_name="backend_cluster"} 0
 envoy_cluster_circuit_breakers_default_cx_open{envoy_cluster_name="backend_instance_1"} 0
@@ -905,7 +905,7 @@ envoy_server_hot_restart_generation{} 1
 # TYPE envoy_server_live gauge
 envoy_server_live{} 1
 # TYPE envoy_server_memory_allocated gauge
-envoy_server_memory_allocated{} 5424928
+envoy_server_memory_allocated{} 5432704
 # TYPE envoy_server_memory_heap_size gauge
 envoy_server_memory_heap_size{} 10485760
 # TYPE envoy_server_memory_physical_size gauge
@@ -921,7 +921,7 @@ envoy_server_stats_recent_lookups{} 2330
 # TYPE envoy_server_total_connections gauge
 envoy_server_total_connections{} 0
 # TYPE envoy_server_uptime gauge
-envoy_server_uptime{} 616
+envoy_server_uptime{} 25
 # TYPE envoy_server_version gauge
 envoy_server_version{} 15928752
 # TYPE envoy_thread_local_cluster_manager_main_thread_clusters_inflated gauge
@@ -1078,9 +1078,9 @@ envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin"
 envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="1"} 0
 envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="5"} 0
 envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="10"} 0
-envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="25"} 0
-envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="50"} 0
-envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="100"} 0
+envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="25"} 1
+envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="50"} 1
+envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="100"} 1
 envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="250"} 1
 envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="500"} 1
 envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="1000"} 1
@@ -1094,7 +1094,7 @@ envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin"
 envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="1800000"} 1
 envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="3600000"} 1
 envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="admin",le="+Inf"} 1
-envoy_http_downstream_cx_length_ms_sum{envoy_http_conn_manager_prefix="admin"} 155
+envoy_http_downstream_cx_length_ms_sum{envoy_http_conn_manager_prefix="admin"} 14.5
 envoy_http_downstream_cx_length_ms_count{envoy_http_conn_manager_prefix="admin"} 1
 envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="edge_http",le="0.5"} 0
 envoy_http_downstream_cx_length_ms_bucket{envoy_http_conn_manager_prefix="edge_http",le="1"} 0
@@ -1122,9 +1122,9 @@ envoy_http_downstream_cx_length_ms_count{envoy_http_conn_manager_prefix="edge_ht
 envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="0.5"} 0
 envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="1"} 0
 envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="5"} 0
-envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="10"} 0
-envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="25"} 0
-envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="50"} 0
+envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="10"} 1
+envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="25"} 1
+envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="50"} 1
 envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="100"} 1
 envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="250"} 1
 envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="500"} 1
@@ -1139,7 +1139,7 @@ envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="
 envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="1800000"} 1
 envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="3600000"} 1
 envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="admin",le="+Inf"} 1
-envoy_http_downstream_rq_time_sum{envoy_http_conn_manager_prefix="admin"} 93.5
+envoy_http_downstream_rq_time_sum{envoy_http_conn_manager_prefix="admin"} 6.049999999999999822364316059975
 envoy_http_downstream_rq_time_count{envoy_http_conn_manager_prefix="admin"} 1
 envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="edge_http",le="0.5"} 0
 envoy_http_downstream_rq_time_bucket{envoy_http_conn_manager_prefix="edge_http",le="1"} 0
@@ -1191,9 +1191,9 @@ envoy_listener_admin_downstream_cx_length_ms_bucket{le="0.5"} 0
 envoy_listener_admin_downstream_cx_length_ms_bucket{le="1"} 0
 envoy_listener_admin_downstream_cx_length_ms_bucket{le="5"} 0
 envoy_listener_admin_downstream_cx_length_ms_bucket{le="10"} 0
-envoy_listener_admin_downstream_cx_length_ms_bucket{le="25"} 0
-envoy_listener_admin_downstream_cx_length_ms_bucket{le="50"} 0
-envoy_listener_admin_downstream_cx_length_ms_bucket{le="100"} 0
+envoy_listener_admin_downstream_cx_length_ms_bucket{le="25"} 1
+envoy_listener_admin_downstream_cx_length_ms_bucket{le="50"} 1
+envoy_listener_admin_downstream_cx_length_ms_bucket{le="100"} 1
 envoy_listener_admin_downstream_cx_length_ms_bucket{le="250"} 1
 envoy_listener_admin_downstream_cx_length_ms_bucket{le="500"} 1
 envoy_listener_admin_downstream_cx_length_ms_bucket{le="1000"} 1
@@ -1207,7 +1207,7 @@ envoy_listener_admin_downstream_cx_length_ms_bucket{le="600000"} 1
 envoy_listener_admin_downstream_cx_length_ms_bucket{le="1800000"} 1
 envoy_listener_admin_downstream_cx_length_ms_bucket{le="3600000"} 1
 envoy_listener_admin_downstream_cx_length_ms_bucket{le="+Inf"} 1
-envoy_listener_admin_downstream_cx_length_ms_sum{} 145
+envoy_listener_admin_downstream_cx_length_ms_sum{} 13.5
 envoy_listener_admin_downstream_cx_length_ms_count{} 1
 # TYPE envoy_listener_connections_accepted_per_socket_event histogram
 envoy_listener_connections_accepted_per_socket_event_bucket{envoy_listener_address="0.0.0.0_10000",le="0.5"} 0
@@ -1299,5 +1299,5 @@ envoy_server_initialization_time_ms_bucket{le="600000"} 1
 envoy_server_initialization_time_ms_bucket{le="1800000"} 1
 envoy_server_initialization_time_ms_bucket{le="3600000"} 1
 envoy_server_initialization_time_ms_bucket{le="+Inf"} 1
-envoy_server_initialization_time_ms_sum{} 175
+envoy_server_initialization_time_ms_sum{} 125
 envoy_server_initialization_time_ms_count{} 1

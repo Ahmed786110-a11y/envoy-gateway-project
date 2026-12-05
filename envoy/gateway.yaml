@@ -157,7 +157,7 @@ static_resources:
         # Active health check through the sidecar, so it proves the whole path:
         # gateway -> sidecar -> app -> PostgreSQL and Spark (the app's /health
         # checks both).
-        - timeout: 2s
+        - timeout: 3s                   # longer than the sidecar's own check (2 s)
           interval: 5s
           # Without this, Envoy checks an idle cluster only every 60 s
           # (its no-traffic default), and a dead backend goes unnoticed.

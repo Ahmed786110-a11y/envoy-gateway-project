@@ -101,7 +101,18 @@ def test_request_id_is_returned(gw):
     assert gw.get("/api/tables").headers.get("x-request-id")
 
 
+def healthy_endpoints():
+    text = httpx.get(f"{ADMIN}/clusters", timeout=5).text
+    return sum(1 for line in text.splitlines()
+               if line.startswith("backend_cluster::") and line.endswith("::health_flags::healthy"))
+
+
 def test_load_balancing_uses_both_instances(gw):
+    # Both endpoints must be in rotation first (e.g. after a failover test)
+    deadline = time.time() + 60
+    while healthy_endpoints() < 2 and time.time() < deadline:
+        time.sleep(2)
+    assert healthy_endpoints() == 2, "both backends should be healthy at the gateway"
     seen = {gw.get("/api/tables").headers["x-backend-instance"] for _ in range(10)}
     assert seen == {"instance-1", "instance-2"}
 

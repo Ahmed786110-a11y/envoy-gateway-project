@@ -32,6 +32,9 @@ class SparkUnavailable(RuntimeError):
     """The Spark master cannot be reached or has no live worker."""
 
 
+_master_cache = {"at": 0.0, "value": None}
+
+
 def _now():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
@@ -43,8 +46,13 @@ async def check_master():
     """Ask the Spark master's status API whether it is ALIVE with a live worker.
 
     Uses the master's JSON endpoint instead of starting a SparkSession, so the
-    check is real but costs milliseconds and no cluster resources.
+    check is real but costs milliseconds and no cluster resources. A healthy
+    answer is reused for a couple of seconds, because both proxies call /health
+    every 5 s and the Spark master shares the laptop with everything else.
     """
+    cached = _master_cache["value"]
+    if cached and time.monotonic() - _master_cache["at"] < settings.spark_status_cache_s:
+        return cached
     url = settings.spark_master_ui.rstrip("/") + "/json/"
     try:
         async with httpx.AsyncClient(timeout=settings.health_timeout_s) as client:
@@ -57,8 +65,10 @@ async def check_master():
     workers = info.get("aliveworkers", 0)
     if status != "ALIVE" or workers < 1:
         raise SparkUnavailable(f"Spark master status={status}, alive workers={workers}")
-    return {"master_status": status, "alive_workers": workers,
-            "cores": info.get("cores"), "url": info.get("url")}
+    result = {"master_status": status, "alive_workers": workers,
+              "cores": info.get("cores"), "url": info.get("url")}
+    _master_cache.update(at=time.monotonic(), value=result)
+    return result
 
 
 # ---------------------------------------------------------------------------

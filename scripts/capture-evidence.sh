@@ -20,15 +20,16 @@ wait_for_healthy 2 60 || { echo "Start the stack first: bash scripts/start-all.s
 # evidence_request <file> <description> <curl arguments...>
 evidence_request() {
   local file="$EVIDENCE/access-logs/$1" desc="$2"; shift 2
-  local headers body code time rid
-  headers="$(mktemp)"; body="$(mktemp)"
-  read -r code time < <(curl -s -o "$body" -D "$headers" -w '%{http_code} %{time_total}' "$@")
+  local headers body errors code time rid
+  headers="$(mktemp)"; body="$(mktemp)"; errors="$(mktemp)"
+  read -r code time < <(curl -sS -o "$body" -D "$headers" -w '%{http_code} %{time_total}' "$@" 2>"$errors")
   rid="$(grep -i '^x-request-id:' "$headers" | tail -1 | awk '{print $2}' | tr -d '\r')"
   {
     echo "# $desc"
     echo "# command:  curl $*"
     echo "# run at:   $(date -u +%Y-%m-%dT%H:%M:%SZ)"
     echo "# client:   HTTP $code after ${time}s"
+    if [ -s "$errors" ]; then echo "# curl:     $(cat "$errors")"; fi
     echo
     echo "## Response headers"
     tr -d '\r' < "$headers"
@@ -39,7 +40,7 @@ evidence_request() {
     echo "## (\"proxy\":\"gateway\" = the edge gateway; \"proxy\":\"sidecar\" = a sidecar, named by \"sidecar\")"
     [ -n "$rid" ] && log_lines_for "$rid"
   } > "$file"
-  rm -f "$headers" "$body"
+  rm -f "$headers" "$body" "$errors"
   printf '  %-34s HTTP %s  %ss\n' "$(basename "$file")" "$code" "$time"
 }
 
@@ -54,12 +55,12 @@ clusters_snapshot() {   # clusters_snapshot <file> <description>
 log "Admin interface of each proxy"
 for proxy in gateway:9901 sidecar-1:9902 sidecar-2:9903; do
   name="${proxy%%:*}"; port="${proxy##*:}"; dir="$EVIDENCE/admin/$name"; mkdir -p "$dir"
-  curl -s "http://localhost:$port/server_info"              > "$dir/server_info.json"
-  curl -s "http://localhost:$port/listeners"                > "$dir/listeners.txt"
-  curl -s "http://localhost:$port/clusters"                 > "$dir/clusters.txt"
-  curl -s "http://localhost:$port/stats?filter=upstream_rq" > "$dir/stats_upstream_rq.txt"
-  curl -s "http://localhost:$port/config_dump"              > "$dir/config_dump.json"
-  curl -s "http://localhost:$port/stats/prometheus"         > "$dir/stats_prometheus.txt"
+  curl -s "http://127.0.0.1:$port/server_info"              > "$dir/server_info.json"
+  curl -s "http://127.0.0.1:$port/listeners"                > "$dir/listeners.txt"
+  curl -s "http://127.0.0.1:$port/clusters"                 > "$dir/clusters.txt"
+  curl -s "http://127.0.0.1:$port/stats?filter=upstream_rq" > "$dir/stats_upstream_rq.txt"
+  curl -s "http://127.0.0.1:$port/config_dump"              > "$dir/config_dump.json"
+  curl -s "http://127.0.0.1:$port/stats/prometheus"         > "$dir/stats_prometheus.txt"
   echo "  saved admin/$name/"
 done
 clusters_snapshot 01-both-healthy.txt "Both backends healthy"
@@ -115,16 +116,26 @@ sleep 2   # let the token bucket refill
 
 # ---------------------------------------------------------------------------
 log "Circuit breaker: 250 clients, each 1 request/s, to a 4-second endpoint"
+cb_start="$(now_utc)"
 {
   echo "# hey -z 8s -c 250 -q 1 $GATEWAY/api/slow?seconds=4"
-  echo "# max_connections 100 + max_pending_requests 50 -> further requests overflow (flag UO, HTTP 503)"
+  echo "# Circuit breakers: gateway max_connections 100 + max_pending_requests 50;"
+  echo "# each sidecar max_connections 50 + max_pending_requests 25. Requests beyond"
+  echo "# the limits are refused at once with HTTP 503 and response flag UO."
   docker compose run --rm -T loadgen -z 8s -c 250 -q 1 -t 30 "http://gateway:10000/api/slow?seconds=4" 2>&1 \
     | sed -n '/Status code distribution/,/^$/p'
-  echo "## One overflowed request in the gateway access log (flag UO)"
   sleep 2
-  docker compose logs --no-log-prefix gateway | grep '"UO"' | tail -1
+  echo "## Access-log lines during the test, by proxy / status / response flags"
+  flag_summary "$cb_start"
+  echo "## One overflowed request (flag UO), from whichever proxy refused it"
+  docker compose logs --no-log-prefix gateway sidecar-1 sidecar-2 | grep '"UO"' | tail -1
   echo "## Circuit-breaker counters"
+  echo "# gateway:"
   curl -s "$GATEWAY_ADMIN/stats" | grep -E "backend_cluster\.(upstream_rq_pending_overflow|upstream_cx_overflow):"
+  for p in 9902 9903; do
+    echo "# sidecar admin :$p"
+    curl -s "http://127.0.0.1:$p/stats" | grep -E "local_app\.(upstream_rq_pending_overflow|upstream_cx_overflow):"
+  done
 } > "$EVIDENCE/access-logs/10-circuit-breaker.log"
 grep -A4 "Status code" "$EVIDENCE/access-logs/10-circuit-breaker.log"
 sleep 5
@@ -159,6 +170,20 @@ wait_for_healthy 2 90
 clusters_snapshot 05-both-recovered.txt "Both apps started again: endpoints healthy"
 
 # ---------------------------------------------------------------------------
+log "Counters from Section 9.2"
+{
+  echo "# Gateway counters at $(date -u +%Y-%m-%dT%H:%M:%SZ) (since the gateway last started; taken before the sidecar-restart scenario)"
+  curl -s "$GATEWAY_ADMIN/stats" | grep -E "^(cluster\.backend_cluster\.(upstream_rq_total|upstream_rq_retry|upstream_rq_pending_overflow|upstream_rq_timeout|health_check\.failure)|http\.edge_http\.downstream_rq_total|edge_rate_limiter\.http_local_rate_limit\.rate_limited):"
+  echo
+  echo "# Sidecar counters (requests each sidecar received and sent to its app)"
+  for p in 9902 9903; do
+    echo "## sidecar admin :$p"
+    curl -s "http://127.0.0.1:$p/stats" | grep -E "^(http\.inbound_http\.downstream_rq_total|cluster\.local_app\.(upstream_rq_total|health_check\.failure)):"
+  done
+} > "$EVIDENCE/stats-counters.txt"
+cat "$EVIDENCE/stats-counters.txt"
+
+# ---------------------------------------------------------------------------
 log "Sidecars stopped: the gateway cannot even connect (flag UF)"
 docker compose stop sidecar-1 sidecar-2 >/dev/null
 evidence_request 14-sidecar-down-connect-failure.log \
@@ -166,19 +191,5 @@ evidence_request 14-sidecar-down-connect-failure.log \
   "$GATEWAY/api/tables"
 docker compose start sidecar-1 sidecar-2 >/dev/null
 wait_for_healthy 2 90
-
-# ---------------------------------------------------------------------------
-log "Counters from Section 9.2"
-{
-  echo "# Gateway counters at $(date -u +%Y-%m-%dT%H:%M:%SZ) (since the gateway last started)"
-  curl -s "$GATEWAY_ADMIN/stats" | grep -E "^(cluster\.backend_cluster\.(upstream_rq_total|upstream_rq_retry|upstream_rq_pending_overflow|upstream_rq_timeout|health_check\.failure)|http\.edge_http\.downstream_rq_total|edge_rate_limiter\.http_local_rate_limit\.rate_limited):"
-  echo
-  echo "# Sidecar counters (requests each sidecar received and sent to its app)"
-  for p in 9902 9903; do
-    echo "## sidecar admin :$p"
-    curl -s "http://localhost:$p/stats" | grep -E "^(http\.inbound_http\.downstream_rq_total|cluster\.local_app\.(upstream_rq_total|health_check\.failure)):"
-  done
-} > "$EVIDENCE/stats-counters.txt"
-cat "$EVIDENCE/stats-counters.txt"
 
 log "Done. Evidence saved under evidence/"

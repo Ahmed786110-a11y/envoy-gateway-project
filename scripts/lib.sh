@@ -1,19 +1,16 @@
 #!/usr/bin/env bash
+# shellcheck disable=SC2034  # variables here are used by the scripts that source this file
 # Shared helpers for the scripts in scripts/ and load/. Source it, don't run it.
-
-# Git Bash on Windows rewrites arguments that start with "/" into Windows
-# paths, which breaks commands run inside containers. Turn that off.
-export MSYS_NO_PATHCONV=1
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT" || exit 1
 # A path Docker Desktop understands on Windows (C:/...), plain pwd elsewhere
 HOST_ROOT="$(pwd -W 2>/dev/null || pwd)"
 
-GATEWAY="http://localhost:10000"
-GATEWAY_ADMIN="http://localhost:9901"
-SIDECAR1_ADMIN="http://localhost:9902"
-SIDECAR2_ADMIN="http://localhost:9903"
+# 127.0.0.1 rather than "localhost", so no tool tries IPv6 first
+GATEWAY="http://127.0.0.1:10000"
+GATEWAY_ADMIN="http://127.0.0.1:9901"
+export GATEWAY GATEWAY_ADMIN
 ENVOY_IMAGE="envoyproxy/envoy:v1.31-latest"
 
 log() { printf '\n\033[1m== %s\033[0m\n' "$*"; }
@@ -52,3 +49,21 @@ log_lines_for() {
   sleep 2   # Envoy flushes access logs about once a second
   docker compose logs --no-log-prefix gateway sidecar-1 sidecar-2 2>/dev/null | grep -F "$1" || true
 }
+
+# flag_summary <since>: count access-log lines by proxy, status code and Envoy
+# response flags (health-check requests left out), for all three proxies
+flag_summary() {
+  docker compose logs --since "$1" --no-log-prefix gateway sidecar-1 sidecar-2 2>/dev/null \
+    | grep '"response_code"' | grep -v '"path":"/health"' \
+    | awk '{
+        proxy = "?"; code = "?"; flags = "?"
+        if (match($0, /"sidecar":"[^"]*"/))        proxy = "sidecar " substr($0, RSTART+11, RLENGTH-12)
+        else if (match($0, /"proxy":"[^"]*"/))     proxy = substr($0, RSTART+9, RLENGTH-10)
+        if (match($0, /"response_code":[0-9]+/))   code = substr($0, RSTART+16, RLENGTH-16)
+        if (match($0, /"response_flags":"[^"]*"/)) flags = substr($0, RSTART+18, RLENGTH-19)
+        printf "%-20s HTTP %-4s flags %s\n", proxy, code, flags
+      }' \
+    | sort | uniq -c | sort -rn
+}
+
+now_utc() { date -u +%Y-%m-%dT%H:%M:%SZ; }

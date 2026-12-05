@@ -82,7 +82,7 @@ static_resources:
             max_pending_requests: 25
             max_requests: 100
       health_checks:
-        - timeout: 1s
+        - timeout: 2s                # the app's /health answers within 0.8 s
           interval: 5s
           # Without this, Envoy checks an idle cluster only every 60 s
           # (its no-traffic default), and a dead backend goes unnoticed.

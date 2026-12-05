@@ -25,16 +25,23 @@ wait_for_healthy 2 90 || { echo "Start the stack first: bash scripts/start-all.s
 
 # scenario <id> <title> <loadgen service> <hey arguments...>
 scenario() {
-  local id="$1" title="$2" svc="$3"; shift 3
+  local id="$1" title="$2" svc="$3" start; shift 3
   log "$id  $title"
+  start="$(now_utc)"
   {
     echo "# $id  $title"
-    echo "# run at: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+    echo "# run at: $start"
     echo "# command: hey $*"
     echo
     docker compose run --rm -T "$svc" "$@" 2>&1
+    echo
+    echo "## Access-log lines during this scenario, by proxy / status / Envoy response flags"
+    echo "## (shows WHICH proxy answered any non-200, and why)"
+    sleep 2
+    flag_summary "$start"
   } > "$OUT/$id.txt"
   sed -n '/Requests\/sec/p;/50% in/p;/95% in/p;/Status code distribution/,/^$/p' "$OUT/$id.txt"
+  sed -n '/## Access-log lines during/,$p' "$OUT/$id.txt" | tail -n +3 | head -8
   sleep 3   # let the token bucket refill between scenarios
 }
 

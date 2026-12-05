@@ -17,7 +17,10 @@ log "1/4 Starting Spark and PostgreSQL ($P2_DIR)"
 
 log "2/4 Validating Envoy configurations"
 for f in gateway sidecar-1 sidecar-2; do
-  docker run --rm -v "$HOST_ROOT/envoy:/cfg:ro" "$ENVOY_IMAGE" --mode validate -c "/cfg/$f.yaml" | tail -1
+  # MSYS_NO_PATHCONV=1 stops Git Bash on Windows from rewriting /cfg/... (a path
+  # inside the container) into a Windows path
+  MSYS_NO_PATHCONV=1 docker run --rm -v "$HOST_ROOT/envoy:/cfg:ro" "$ENVOY_IMAGE" \
+    --mode validate -c "/cfg/$f.yaml" | tail -1
 done
 
 log "3/4 Starting gateway, sidecars and backends"
