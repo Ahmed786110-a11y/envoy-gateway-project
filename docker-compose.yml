@@ -114,6 +114,24 @@ services:
     profiles: ["load"]
     network_mode: "service:pod-1"
 
+  # ---------------------------------------------------------------------------
+  # Test runner (on demand): unit tests in-process, integration tests through
+  # the gateway.   docker compose run --rm tests
+  # ---------------------------------------------------------------------------
+  tests:
+    image: data-api:1.0
+    profiles: ["test"]
+    networks: [data-net]
+    working_dir: /service
+    volumes:
+      - ./tests:/service/tests:ro
+    environment:
+      BACKEND_INSTANCE: instance-test
+      GATEWAY_URL: http://gateway:10000
+      GATEWAY_ADMIN_URL: http://gateway:9901
+    entrypoint: ["python", "-m", "pytest", "-v", "-p", "no:cacheprovider"]
+    command: ["tests"]
+
 networks:
   data-net:
     external: true
